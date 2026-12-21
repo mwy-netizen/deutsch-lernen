@@ -67,3 +67,10 @@ Ticked = built and checked in the German pilot (tested in the browser on 20 Dece
 - [x] Optional AI tutor: Helga Becker, the neighbour (Claude API key stored only in this browser, under its own name)
 - [x] `#validate` checker extended for German (nouns need a capital, no Dutch articles, deck words need examples): 0 errors, 0 warnings
 - [x] Centred 1040 px layout (checked at 1440 px wide and on a 375 px phone: no sideways scrolling); every button and label starts with a capital letter
+
+## Layout round (ported from the Dutch app, 21 December 2026)
+- [x] One arrow bar (← segments →) at the top of each unit step; no duplicate back buttons inside units
+- [x] Read/Listen: text or dialogue on the left, one question at a time on the right (no-scroll split)
+- [x] Grammar explanation in two columns; video pages with a short title, video left, quiz right
+- [x] Speaking ladder: one stage per page inside a unit
+- [x] Checked: all parts of units 1–4 open with no console errors, German audio plays on every page with audio, every grammar step and the speaking step have a relevant required video; no sideways scrolling on a phone (iPhone 13 size)
