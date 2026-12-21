@@ -92,18 +92,34 @@ decks.sort((a, b) => (PATH.indexOf(a.id) + 1 || 999) - (PATH.indexOf(b.id) + 1 |
 const L = (id, level, title, goal, body, ex) => ({ id, level, title, goal, body, ex });
 const grammar = [
 L('praesens', 'A1', 'I am, you live: the present tense', 'Use sein, haben and regular verbs with every pronoun.', `
-<p>German has formal <b>Sie</b> (strangers, officials, at work) and informal <b>du</b> (friends, family, children, often colleagues). Formal <i>Sie</i> always has a capital S and uses the same verb form as <i>wir</i>.</p>
-<table><tr><th>Pronoun</th><th>wohnen</th><th>arbeiten</th><th>sein</th><th>haben</th></tr>
-<tr><td>ich</td><td>wohn<b>e</b></td><td>arbeit<b>e</b></td><td>bin</td><td>habe</td></tr>
-<tr><td>du</td><td>wohn<b>st</b></td><td>arbeit<b>est</b></td><td>bist</td><td>hast</td></tr>
-<tr><td>er / sie / es</td><td>wohn<b>t</b></td><td>arbeit<b>et</b></td><td>ist</td><td>hat</td></tr>
-<tr><td>wir</td><td>wohn<b>en</b></td><td>arbeit<b>en</b></td><td>sind</td><td>haben</td></tr>
-<tr><td>ihr</td><td>wohn<b>t</b></td><td>arbeit<b>et</b></td><td>seid</td><td>habt</td></tr>
-<tr><td>sie / Sie</td><td>wohn<b>en</b></td><td>arbeit<b>en</b></td><td>sind</td><td>haben</td></tr></table>
-<ul><li>Stem ends in <b>-t</b> or <b>-d</b>? Add an extra e: du arbeit<b>est</b>, er find<b>et</b>.</li>
-<li>Stem ends in <b>-s, -ß, -z</b>? du gets only -t: du heißt, du tanzt.</li>
-<li>Some verbs change their vowel with du and er/sie/es: sprechen → du sprichst, er spricht; nehmen → du nimmst, er nimmt; fahren → du fährst.</li></ul>
-<p>In a statement the verb is always in <b>position 2</b>: <i>Seit März wohne ich in Leipzig.</i> The German present also covers "I am working" and often the future: <i>Morgen arbeite ich.</i></p>`, [
+<p class="gleg"><span class="gp">pronoun</span> <span class="gs">stem</span><span class="ge">ending</span></p>
+<h3>1 · du or Sie?</h3>
+<p><b>Sie</b> for strangers, officials and at work; <b>du</b> for friends, family and children. Formal <i>Sie</i> has a capital S and uses the same verb form as <i>wir</i>.</p>
+<h3>2 · Find the stem</h3>
+<p>Take the infinitive and remove <b>-en</b>: <span class="gs">wohn</span><s>en</s> → <span class="gs">wohn-</span>, <span class="gs">lern</span><s>en</s> → <span class="gs">lern-</span>, <span class="gs">komm</span><s>en</s> → <span class="gs">komm-</span>.</p>
+<h3>3 · Add the ending</h3>
+<p>The same six endings for almost every verb:</p>
+<table class="conj"><tr><th>Pronoun</th><th>wohnen</th><th>lernen</th><th>ending</th></tr>
+<tr><td>ich</td><td>wohn<b>e</b></td><td>lern<b>e</b></td><td><b>-e</b></td></tr>
+<tr><td>du</td><td>wohn<b>st</b></td><td>lern<b>st</b></td><td><b>-st</b></td></tr>
+<tr><td>er / sie / es</td><td>wohn<b>t</b></td><td>lern<b>t</b></td><td><b>-t</b></td></tr>
+<tr><td>wir</td><td>wohn<b>en</b></td><td>lern<b>en</b></td><td><b>-en</b></td></tr>
+<tr><td>ihr</td><td>wohn<b>t</b></td><td>lern<b>t</b></td><td><b>-t</b></td></tr>
+<tr><td>sie / Sie</td><td>wohn<b>en</b></td><td>lern<b>en</b></td><td><b>-en</b></td></tr></table>
+<h3>4 · Two spelling rules</h3>
+<ul><li>Stem ends in <b>-t</b> or <b>-d</b>? Add an extra e: du <span class="gs">arbeit</span><b>est</b>, er <span class="gs">find</span><b>et</b>, ihr <span class="gs">arbeit</span><b>et</b>.</li>
+<li>Stem ends in <b>-s, -ß, -z</b>? du gets only -t: du <span class="gs">heiß</span><b>t</b>, du <span class="gs">tanz</span><b>t</b>.</li></ul>
+<h3>5 · The two irregular verbs you need now: sein and haben</h3>
+<table class="conj"><tr><th>Pronoun</th><th>sein (be)</th><th>haben (have)</th></tr>
+<tr><td>ich</td><td>bin</td><td>habe</td></tr>
+<tr><td>du</td><td>bist</td><td>hast</td></tr>
+<tr><td>er / sie / es</td><td>ist</td><td>hat</td></tr>
+<tr><td>wir</td><td>sind</td><td>haben</td></tr>
+<tr><td>ihr</td><td>seid</td><td>habt</td></tr>
+<tr><td>sie / Sie</td><td>sind</td><td>haben</td></tr></table>
+<details class="later"><summary>Later: verbs that change their vowel</summary><p>A few common verbs change their vowel with <b>du</b> and <b>er/sie/es</b> only: sprechen → du spr<b>i</b>chst, er spr<b>i</b>cht; nehmen → du n<b>i</b>mmst; fahren → du f<b>ä</b>hrst. You will meet them one by one in the next units.</p></details>
+<h3>6 · The verb is in position 2</h3>
+<p>In a statement the verb is always second: <i>Seit März <b>wohne</b> ich in Leipzig.</i> The German present also covers "I am working" and often the future: <i>Morgen <b>arbeite</b> ich.</i></p>`, [
 ['f', 'Ich ___ in Leipzig. (wohnen)', 'wohne', 'ich → -e.'],
 ['f', 'Du ___ aus Portugal. (kommen)', 'kommst', 'du → -st.'],
 ['f', 'Er ___ im Krankenhaus. (arbeiten)', 'arbeitet', 'The stem ends in -t, so add -e- before the ending: er arbeitet.'],
@@ -184,7 +200,7 @@ L('akkusativ', 'A1', 'Ich kaufe einen Apfel: the accusative', 'Use den, einen an
 
 L('moechte', 'A1', 'Ich möchte, ich hätte gern, ich mag', 'Order politely and say what you like.', `
 <p>In shops and cafés, say <b>Ich möchte …</b> or <b>Ich hätte gern …</b> (I would like). <i>Ich will</i> sounds demanding.</p>
-<table><tr><th></th><th>möchten (would like)</th><th>mögen (like)</th></tr>
+<table class="conj"><tr><th></th><th>möchten (would like)</th><th>mögen (like)</th></tr>
 <tr><td>ich</td><td>möchte</td><td>mag</td></tr><tr><td>du</td><td>möchtest</td><td>magst</td></tr>
 <tr><td>er / sie / es</td><td>möchte</td><td>mag</td></tr><tr><td>wir</td><td>möchten</td><td>mögen</td></tr>
 <tr><td>ihr</td><td>möchtet</td><td>mögt</td></tr><tr><td>sie / Sie</td><td>möchten</td><td>mögen</td></tr></table>
@@ -282,7 +298,7 @@ L('wo', 'A1', 'Where is it? im, in der, neben dem', 'Say where something is with
 ['o', 'im Flur|steht|das Fahrrad', 'Das Fahrrad steht im Flur||Im Flur steht das Fahrrad', 'The verb in position 2.']]),
 
 L('modal', 'A1', 'Modal verbs: können, müssen, dürfen …', 'Say what you can, must, may, want and should do.', `
-<table><tr><th></th><th>können (can)</th><th>müssen (must)</th><th>dürfen (may)</th><th>wollen (want)</th><th>sollen (should)</th></tr>
+<table class="conj"><tr><th></th><th>können (can)</th><th>müssen (must)</th><th>dürfen (may)</th><th>wollen (want)</th><th>sollen (should)</th></tr>
 <tr><td>ich</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td></tr>
 <tr><td>du</td><td>kannst</td><td>musst</td><td>darfst</td><td>willst</td><td>sollst</td></tr>
 <tr><td>er / sie / es</td><td>kann</td><td>muss</td><td>darf</td><td>will</td><td>soll</td></tr>

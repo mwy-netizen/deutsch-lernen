@@ -74,3 +74,24 @@ Ticked = built and checked in the German pilot (tested in the browser on 20 Dece
 - [x] Grammar explanation in two columns; video pages with a short title, video left, quiz right
 - [x] Speaking ladder: one stage per page inside a unit
 - [x] Checked: all parts of units 1–4 open with no console errors, German audio plays on every page with audio, every grammar step and the speaking step have a relevant required video; no sideways scrolling on a phone (iPhone 13 size)
+
+## UX round (from the Unit 1 UX review, 21 December 2026)
+Done:
+- [x] One button per recording: Play → Stop → Play, for every word, line, text and dialogue; starting another stops the previous one; leaving a page or part stops playback. The top-bar Stop only shows while something plays.
+- [x] Labelled "← Previous" and "Continue →" buttons, with a "Part x of y" menu; one labelled lesson progress bar (top): green = done, blue = here, orange stripes = skipped, grey = to do.
+- [x] "Exit exercise" / "Exit game" / "Stop recording" / "Finish" instead of several buttons called Stop.
+- [x] "Report a mistake": small, quiet, once per screen (kept visible).
+- [x] German menu names kept; the English under them is quieter. Progress (Fortschritt) is now a main menu item.
+- [x] Consistent line icons for play, stop, microphone and video; one radius / shadow / colour-purpose system (orange = main action, blue = audio and navigation, green = done, red = mistakes).
+- [x] Dashboard: the current unit first (goal, steps done, minutes left, step list, one Continue button); skill statistics moved to the Progress page; other units collapsed.
+- [x] Reading: no underline under every word (key words stay highlighted, every word still tappable); the sentence being read aloud is highlighted; compact Easier / Challenge switch; text card only as tall as the text; play button on each key-word recap card.
+- [x] Listening: a listening player (play/stop, who is speaking, progress); transcript as a conversation with a replay button per line and the current line highlighted; "1 · First listen" and "2 · Listen for detail" look different.
+- [x] Grammar: short titles (e.g. "Present tense") with the goal underneath; Continue button after the whole explanation; "📖 Rule" opens the explanation during practice; colour code pronoun (blue) / stem / ending (orange); present tense split into 6 small sections (du/Sie, stem, endings, spelling rules, sein & haben, vowel-change verbs folded away for later).
+- [x] Videos: a video is required only if it is 8 minutes or shorter. Accusative now uses the 3½-minute café video as the required one; Modal verbs and Imperative have only long videos (12 min) in the library, so they are optional there. Optional videos are listed separately with their own Watch buttons.
+- [x] Write sentences: 💡 hint, "Try again" after a wrong answer (does not change the score), and a review of your mistakes at the end. Single-answer inputs are narrower.
+- [x] Speaking: Listen → Say it → Compare for each line; shadowing inside the step (three rounds, line replay); one question at a time; round countdown and a red "Recording" indicator; scripted and free conversation as two separate stages; a large circular one-minute timer; the pronunciation drill opens only the sounds it is about; the free conversation looks like a chat. Useful phrases are shown in Units 1–2 and are a help panel from Unit 3 on.
+- [x] Real-life writing: Write → Review → Revise; word count as a progress bar; model answer next to your text on a computer; revision starts with your text; Save is always visible and says what is still missing; drafts save automatically.
+- [x] Real-life speaking: situation and goals shown once; one question at a time; goals as a checklist; your recording next to the model; boss battle moved to the end as an optional challenge.
+- [x] Unit test: test mode banner, no live score or feedback until the results; results by skill (already) plus a list of your mistakes with the right answers; repair plan for weak skills (already); reading questions come from the unit's story episode (new text); test + can-do task end in one "Unit complete" screen.
+
+Left out on purpose (agreed): one interface language, a speed control next to every player, hiding Report in a menu, folding useful phrases in Units 1–2, narrow whole-page layouts, recalculating times around a 19-minute video, and new reading/listening material for every unit test.
