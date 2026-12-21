@@ -500,7 +500,11 @@ function qHead(z) {
 function useSystem() {
   if (!sysVoice) pickVoices();
   if (!sysVoice) return !TT && langOnlyOK();
-  return S.settings.voice !== 'ai' || !TT; // a real German device voice keeps each speaker the same; the Claude voice picks its own German voices
+  if (!TT) return true;
+  if (S.settings.voice === 'ai') return false;
+  // Automatic: a natural ("Online"/"Natural") German device voice, or one the learner picked, keeps each speaker the same;
+  // an old robotic device voice (e.g. "Google Deutsch") is skipped in favour of the natural Claude voice.
+  return S.settings.voice === 'system' || !!S.settings.vPicked || /natural|online|premium|enhanced/i.test(sysVoice.name);
 }
 /* Pre-recorded German audio (audio/clips.js): every course sentence recorded once, each speaker with one fixed voice.
    Clips live in a few long audio files; the index gives [file, start, end] in seconds for each exact text. */
@@ -1778,7 +1782,7 @@ function settingsHTML(first) {
   <div class="pref"><label for="sNew">New words per day</label><select id="sNew">${[5, 10, 15, 20, 30].map(v => `<option ${s.newPerDay == v ? 'selected' : ''}>${v}</option>`).join('')}</select><span class="small muted">10 new words a day ≈ 3,000 words a year. Each new word creates reviews later, so increase slowly.</span></div>
   <div class="pref"><label for="sTyped">Grammar exercises</label><select id="sTyped"><option value="1" ${s.typed !== false ? 'selected' : ''}>Type the answers (recommended: you remember more)</option><option value="0" ${s.typed === false ? 'selected' : ''}>Choose from options</option></select></div>
   <div class="pref"><label for="sVoice">Voice</label><select id="sVoice">${[['auto', 'Automatic: my device\'s German voices if installed (recommended)'], ...(WEB ? [] : [['ai', 'Claude AI voice (speakers may change)']])].map(([v, n]) => `<option value="${v}" ${s.voice === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
-  <span class="small muted">${sysVoice ? `Your device has German voices, so each speaker always sounds the same. In use: <b>${esc(vLabel(sysVoice))}</b>${altVoice ? ` and <b>${esc(vLabel(altVoice))}</b>` : ''}.` : `${WEB ? (isMobile ? 'This browser does not show the phone\'s voices, so the phone\'s default speech engine reads German. For a better voice: Android: Settings → System → Languages → Text-to-speech → Google → install “Deutsch” (choose a voice marked high quality). iPhone: Settings → Accessibility → Spoken Content → Voices → German → pick an “Enhanced” or “Premium” voice. Then reload.' : 'No German voice was found in this browser.') : 'No German voice is installed on this device, so the Claude AI voice is used, and its German speakers can change from one reading to the next.'} To fix this on a computer, install a German voice: Windows: Settings → Time & language → Speech → Add voices → Deutsch (Deutschland). Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → German. Or open the app in Microsoft Edge. Then reload.`}</span></div>
+  <span class="small muted">${sysVoice && TT && !useSystem() ? `The natural Claude voice is used. Your device's German voice (${esc(vLabel(sysVoice))}) sounds robotic, so it is only used if you pick it below.` : sysVoice ? `Your device has German voices, so each speaker always sounds the same. In use: <b>${esc(vLabel(sysVoice))}</b>${altVoice ? ` and <b>${esc(vLabel(altVoice))}</b>` : ''}.` : `${WEB ? (isMobile ? 'This browser does not show the phone\'s voices, so the phone\'s default speech engine reads German. For a better voice: Android: Settings → System → Languages → Text-to-speech → Google → install “Deutsch” (choose a voice marked high quality). iPhone: Settings → Accessibility → Spoken Content → Voices → German → pick an “Enhanced” or “Premium” voice. Then reload.' : 'No German voice was found in this browser.') : 'No German voice is installed on this device, so the Claude AI voice is used, and its German speakers can change from one reading to the next.'} To fix this on a computer, install a German voice: Windows: Settings → Time & language → Speech → Add voices → Deutsch (Deutschland). Mac: System Settings → Accessibility → Spoken Content → System voice → Manage Voices → German. Or open the app in Microsoft Edge. Then reload.`}</span></div>
   ${(() => { const v = nlVoices(); if (!v.length) return `<div class="pref"><span class="small muted">This device has no German voices installed, so you can't pick fixed voices here.</span></div>`;
     const opts = cur => v.map(x => `<option value="${esc(x.name)}" ${(cur ? cur.name : '') === x.name ? 'selected' : ''}>${esc(vLabel(x))}</option>`).join('');
     return `<div class="pref"><label for="sV1">Main voice (texts, words, first speaker)</label><div class="row" style="flex-wrap:nowrap"><select id="sV1">${opts(sysVoice)}</select><button class="sm ghost" data-a="vtest" data-v="sV1">Test</button></div></div>
@@ -1846,7 +1850,7 @@ const A = {
     if ($('#sTheme')) { S.settings.theme = $('#sTheme').value; applyTheme(); }
     const s = S.settings, oldLvl = s.level;
     s.level = $('#sLevel').value; s.goal = +$('#sGoal').value; s.newPerDay = +$('#sNew').value; if ($('#sTyped')) s.typed = $('#sTyped').value === '1'; s.voice = $('#sVoice').value; s.rate = +$('#sRate').value;
-    if ($('#sV1')) { const a = $('#sV1').value, b = $('#sV2').value; if (a !== s.v1 || b !== (s.v2 || '')) { s.v1 = a; s.v2 = b; } pickVoices(); if (!$('#sV2').value) altVoice = null; }
+    if ($('#sV1')) { const a = $('#sV1').value, b = $('#sV2').value; if (a !== s.v1 || b !== (s.v2 || '')) { if (a !== (sysVoice || {}).name || b !== ((altVoice || {}).name || '')) s.vPicked = true; s.v1 = a; s.v2 = b; } pickVoices(); if (!$('#sV2').value) altVoice = null; }
     if (oldLvl !== s.level || !s.onboarded) s.decks = null;
     saveExtra(); s.onboarded = true; save(); closeModal(); route();
   },
