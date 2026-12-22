@@ -422,6 +422,10 @@ details.later{margin:12px 0;padding:10px 14px;border-radius:var(--r);background:
 <script src="talk.js"></script>
 <script src="gloss.js"></script>
 <script src="gramx.js"></script>
+<script src="addunit.js"></script>
+<script src="units/u05.js"></script>
+<script src="units/u06.js"></script>
+<!-- UNITS -->
 <script>
 {
 const $ = (s, r = document) => r.querySelector(s);
@@ -1345,6 +1349,7 @@ const WO = {
   zeit: [['Time first', 'Am_Montag:t habe:v ich:s einen_Termin.:o'], ['Time before place', 'Ich:s komme:v um_neun_Uhr:t in_die_Praxis.:p'], 'Time usually comes before place: first wann?, then wo/wohin?'],
   imperativ: [['Sie form', 'Nehmen:v Sie:s die_Tabletten:o dreimal_täglich.:t'], ['du form', 'Trink:v viel_Wasser!:o'], 'The verb comes first. With Sie, Sie follows the verb; with du there is no pronoun and no -st.']
 };
+Object.assign(WO, NLc.wo || {});
 function woHTML(id) {
   const W = WO[id]; if (!W) return '';
   const rows = W.filter(Array.isArray), note = W.find(x => typeof x === 'string'), used = new Set();
@@ -1375,7 +1380,7 @@ function lessonExamples(u, l, which) {
   return { from, list: L.slice(0, 4).map(x => x.split(/([A-Za-zÀ-ÿ']+)/).map((w, i) => i % 2 && T.has(cqNorm(w)) ? `<b class="hl">${esc(w)}</b>` : esc(w)).join('')) };
 }
 // Short lesson titles for the page heading; the long title stays as the one-line explanation under it.
-const GSHORT = { praesens: 'Present tense', wfragen: 'Questions', artikel: 'der, die, das', akkusativ: 'Accusative', moechte: 'möchte & mögen', plural: 'Plurals', possessiv: 'mein, dein, Ihr', trennbar: 'Separable verbs', wo: 'Where is it?', modal: 'Modal verbs', zeit: 'um, am, im', imperativ: 'Imperative' };
+const GSHORT = { praesens: 'Present tense', wfragen: 'Questions', artikel: 'der, die, das', akkusativ: 'Accusative', moechte: 'möchte & mögen', plural: 'Plurals', possessiv: 'mein, dein, Ihr', trennbar: 'Separable verbs', wo: 'Where is it?', modal: 'Modal verbs', zeit: 'um, am, im', imperativ: 'Imperative' }; Object.assign(GSHORT, NLc.gshort || {});
 const gShort = l => GSHORT[l.id] || l.title;
 // Quick check built into the explanation: 3 cells of the lesson's tables become gaps to fill in.
 function tableCheck() {
@@ -1892,6 +1897,7 @@ const WRUB = {
   4: [['I said where I am.', 'I said what I do there.', 'I said how it is (schön, kalt …).', 'The verb is in position 2 in every sentence.'], 'Add the weather.'],
   5: [['I said what the party is.', 'I gave the day, time and place (am Samstag um 19 Uhr).', 'I asked people to reply.', 'Informal: Hallo, du/ihr, Liebe Grüße.'], 'Say what people can bring.']
 };
+Object.assign(WRUB, NLc.wrub || {});
 V.write = () => {
   const X = st.wr;
   if (X.i == null) {
@@ -2575,7 +2581,7 @@ async function startRia() {
 }
 
 /* ----- Unit locks and boss battles ----- */
-const BOSS = { u1: '🏛️', u2: '🥨', u3: '🏠', u4: '🩺' };
+const BOSS = { u1: '🏛️', u2: '🥨', u3: '🏠', u4: '🩺', ...(NLc.boss || {}) };
 function lockedBy(u) {
   if (S.settings.lock === false) return null;
   const i = units.indexOf(u); if (i <= 0 || (S.units[u.id] || {}).started) return null;
@@ -3086,7 +3092,7 @@ function masteryHTML() {
 }
 
 /* ----- mistake trainer ----- */
-const ECAT = { artikel: 'Articles & cases', akkusativ: 'Articles & cases', praesens: 'Verb forms', modal: 'Verb forms', imperativ: 'Verb forms', moechte: 'Verb forms', wfragen: 'Word order', trennbar: 'Word order', wo: 'Prepositions & small words', zeit: 'Numbers & time', plural: 'Spelling & endings', possessiv: 'Pronouns' };
+const ECAT = { artikel: 'Articles & cases', akkusativ: 'Articles & cases', praesens: 'Verb forms', modal: 'Verb forms', imperativ: 'Verb forms', moechte: 'Verb forms', wfragen: 'Word order', trennbar: 'Word order', wo: 'Prepositions & small words', zeit: 'Numbers & time', plural: 'Spelling & endings', possessiv: 'Pronouns' }; Object.assign(ECAT, NLc.ecat || {});
 function errCat(x) { if (x.k === 'w') return 'Vocabulary'; if (x.k === 'k') return 'Leben in Deutschland'; if (x.k === 't') return 'Translation'; if (x.item) return { tl: 'Listening', tr: 'Reading', tw: 'Vocabulary', ts: 'Speaking' }[x.item.l.id] || 'Other'; return ECAT[x.key.split(':')[0]] || 'Other'; }
 const hashS = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
 // replaces the first version: an entry retires after 3 right answers on different days
@@ -3730,7 +3736,7 @@ function cqChunk(id) { let n = 0; for (const ch of id) n += ch.charCodeAt(0); re
 function cqPre(id) { return (window.NL_CQ || {})[id] || null; }
 function cqLoad(c, done) { if (c.lv !== 'A1' || cqPre(c.id)) return false; const n = cqChunk(c.id); if (CQL[n] === 'fail') return false; if (CQL[n]) return true; CQL[n] = 'loading'; const sc = document.createElement('script'); sc.src = `clipq/cq${n}.js`; sc.onload = () => { CQL[n] = 'ok'; done(); }; sc.onerror = () => { CQL[n] = 'fail'; }; document.head.appendChild(sc); return true; }
 let CQCTX = null;
-const GTARGET = { praesens: 'bin bist ist sind seid habe hast hat haben habt wohne wohnst wohnt wohnen arbeite arbeitest arbeitet arbeiten komme kommst kommt kommen heiße heißt heißen', wfragen: 'wo woher wohin wie was wer wann warum welche welcher welches', artikel: 'der die das ein eine kein keine nicht', akkusativ: 'den einen keinen', moechte: 'möchte möchtest möchten mag magst mögen gern gerne hätte', plural: 'brötchen äpfel eier tomaten flaschen kartoffeln preise', possessiv: 'mein meine meinen dein deine sein seine ihr ihre unser unsere euer eure', trennbar: 'an auf aus ein mit zurück vor ab', wo: 'im in der am auf neben unter über vor hinter zwischen', modal: 'kann kannst können muss musst müssen darf darfst dürfen will willst wollen soll sollst sollen', zeit: 'um am im von bis ab uhr halb viertel', imperativ: 'nehmen gehen trinken bleiben kommen rufen bitte' };
+const GTARGET = { praesens: 'bin bist ist sind seid habe hast hat haben habt wohne wohnst wohnt wohnen arbeite arbeitest arbeitet arbeiten komme kommst kommt kommen heiße heißt heißen', wfragen: 'wo woher wohin wie was wer wann warum welche welcher welches', artikel: 'der die das ein eine kein keine nicht', akkusativ: 'den einen keinen', moechte: 'möchte möchtest möchten mag magst mögen gern gerne hätte', plural: 'brötchen äpfel eier tomaten flaschen kartoffeln preise', possessiv: 'mein meine meinen dein deine sein seine ihr ihre unser unsere euer eure', trennbar: 'an auf aus ein mit zurück vor ab', wo: 'im in der am auf neben unter über vor hinter zwischen', modal: 'kann kannst können muss musst müssen darf darfst dürfen will willst wollen soll sollst sollen', zeit: 'um am im von bis ab uhr halb viertel', imperativ: 'nehmen gehen trinken bleiben kommen rufen bitte' }; Object.assign(GTARGET, NLc.gtarget || {});
 const CQFUNC = 'ich du er sie es wir ihr man der die das den dem des ein eine einen einem einer und oder aber denn also nicht kein keine auch noch schon sehr viel gern hier da jetzt dann ja nein ist bin bist sind seid habe hast hat haben habt gehe geht gehen kann kannst können will muss mit in auf nach von für bei zu um aus an über was wer wo wie wann dass mein dein sein unser gut schön groß klein tag zeit haus heute morgen bitte danke'.split(' ');
 const cqNorm = w => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function lessonTargets(id) { const l = grammar.find(x => x.id === id); const s = new Set((GTARGET[id] || '').split(' ').filter(Boolean)); if (l) for (const e of l.ex || []) if (e[0] === 'f' && typeof e[2] === 'string') for (const a of e[2].split('|')) if (/^[a-zà-ÿ']+$/i.test(a.trim())) s.add(cqNorm(a.trim())); return s; }
