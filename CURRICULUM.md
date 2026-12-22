@@ -87,6 +87,9 @@ In the app: Exam practice offers timed Lesen and Hören, a mock exam (30 items +
 
 ---
 
+## Status
+All 38 units are built (units/u05.js – u38.js, units 1–4 in content.js). Grammar lessons were adapted where a topic had already been covered (for example, *ob* in Unit 15 and *sollte* in Unit 16).
+
 ## Pilot units in detail (built)
 
 ### Unit 1 · Ankommen (A1+)

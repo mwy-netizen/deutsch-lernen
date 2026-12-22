@@ -109,3 +109,9 @@ Left out on purpose (agreed): one interface language, a speed control next to ev
 - [x] Pronunciation drill opens right under its own button.
 - [x] Previous / Continue on every page of a unit step, also results screens.
 - [x] Real life: speak is one page: a 15-line conversation per unit (Bürgeramt, bakery, call from the landlord, pharmacy), your turns with mic, 💡 example and your recording next to the model; a bar with the unit's words (tap for the meaning); goals checklist and the optional boss battle at the end.
+
+## The whole course (22 December 2026)
+- [x] All 38 units of CURRICULUM.md are built: A1+ 1–12, A2 13–25, B1 26–38. Each unit has words with examples from its own texts, a dialogue and a reading text (with an easier version; A2/B1 with questions in German), three grammar lessons (explanation, 12 exercises, about 14 extra exercises, 6 sentences to translate), a role-play, a writing task with a checklist, a real-life page with a 15-line conversation, speaking practice (quick questions, a twist, a guided conversation, useful chunks), a task, a dictation and a unit test.
+- [x] Level finales: Unit 12 (A1+ review), Unit 25 (DTZ training: planning together, describing a picture, notices, formal message) and Unit 38 (Goethe / telc / DTZ B1 training: presentation, full oral exam, three-text writing mock).
+- [x] Extra material (extra2.js): 36 more Leben-in-Deutschland questions (now about 60, four themes), six new short stories (three A2, three B1), eight new real-life missions for A2/B1.
+- Units 5+ have no videos yet: the clip library has no matching clips and YouTube can't be searched from here.
