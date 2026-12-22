@@ -115,3 +115,19 @@ Left out on purpose (agreed): one interface language, a speed control next to ev
 - [x] Level finales: Unit 12 (A1+ review), Unit 25 (DTZ training: planning together, describing a picture, notices, formal message) and Unit 38 (Goethe / telc / DTZ B1 training: presentation, full oral exam, three-text writing mock).
 - [x] Extra material (extra2.js): 36 more Leben-in-Deutschland questions (now about 60, four themes), six new short stories (three A2, three B1), eight new real-life missions for A2/B1.
 - Units 5+ have no videos yet: the clip library has no matching clips and YouTube can't be searched from here.
+
+## Learning round (22 December 2026)
+
+- **Welcome:** the first start only asks your level (4 buttons). Settings are folded into Learning, Sound, About you and AI tutor.
+- **Phone:** a bottom tab bar (Kurs, Wörter, Grammatik, Mehr) replaces the top bar; "Mehr" opens the other sections and Settings.
+- **Desktop sidebar:** under "Extra practice", the current unit's steps are drop-downs, and each step lists its parts. Clicking a part jumps there. The part drop-down in the middle of the top bar is only shown on phones.
+- **Word review:** only the card and its buttons.
+- **Translations:** common alternatives are accepted (time word first with the verb before the subject, zum/zur/im contractions). Without the AI check, an "I was right" button appears.
+- **Wrong answers written per unit** (learn.js): the gist question and the scripted conversation use close but clearly wrong options.
+- **Real life: speak:** "About you" (name, country, town, job) is used in the example answers. "Done" unlocks when every turn is typed or recorded.
+- **Write sentences:** starts with two word-order exercises, then new sentences from the unit's words, plus two from earlier units.
+- **Evidence:** a wrong reading or listening answer shows the line that holds the answer, highlighted in the text or dialogue.
+- **Shadowing:** your turn is an orange bubble with a mic and a bar that drains over the pause; the line being played gets a soft blue fill.
+- **Quick answers:** 6 s for a one-sentence model answer, 10 s for longer ones; the button and the ring show the same time.
+
+The new German content in learn.js was written for this course and has not been checked by a native speaker.

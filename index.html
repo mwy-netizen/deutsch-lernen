@@ -391,6 +391,44 @@ details.later{margin:12px 0;padding:10px 14px;border-radius:var(--r);background:
 .bub.you .recbox{margin-top:6px!important}
 .dline.yourturn{box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 45%,transparent)}.dline.yourturn::after{content:'🗣️';float:right;margin-left:8px}
 @media(max-width:860px){#flowbar .fbwhere{flex-wrap:nowrap;align-items:center}#flowbar .fbwhere>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#flowbar .lprog>.small{display:none}.fbwhere .lprog .segs.steps{width:110px}}
+
+/* ===== learning round ===== */
+.pref[hidden]{display:none!important}
+button kbd{display:none}
+.lvpick{display:grid;gap:10px}.lvpick button{justify-content:space-between;width:100%}.lvpick small{color:var(--mute)}
+.setfold{margin:12px 0;border:1px solid var(--line);border-radius:var(--rs,10px);padding:10px 12px}.setfold summary{cursor:pointer;font-weight:700}
+.moregrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.moregrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2;padding:10px 8px}.moregrid small{display:block;color:var(--mute);font-size:12px;font-weight:400}
+#tabbar{display:none}
+@media(max-width:860px){
+aside{display:none!important}#topbar{top:0!important}
+#tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--side);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+#tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;font-size:11.5px;min-height:52px;padding:4px;color:var(--mute)}
+#tabbar button svg{width:22px;height:22px}#tabbar button.on{color:var(--or)}
+main,#main{padding-bottom:96px!important}#toast{bottom:80px}
+}
+@media(min-width:861px){.partbar .pmid .psel{display:none}}
+#umap{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:2px}
+#umap .umhead{font-size:12px;font-weight:700;color:var(--mute);margin:0 0 4px 8px}
+#umap .umstep summary,#umap .umstep1{cursor:pointer;padding:6px 8px;border-radius:8px;font-size:14px;list-style-position:inside}
+#umap .umstep1{background:none;border:0;text-align:left;color:inherit;width:100%;justify-content:flex-start;font-weight:400}
+#umap .cur>summary,#umap .umstep1.cur{background:var(--panel2);font-weight:700}
+#umap .umparts{display:flex;flex-direction:column;margin:2px 0 6px 18px;border-left:2px solid var(--line)}
+#umap .umparts button{background:none;border:0;text-align:left;justify-content:flex-start;padding:4px 10px;font-size:13px;color:inherit;font-weight:400;min-height:0}
+#umap .umparts button.on{color:var(--or);font-weight:700}
+.evidence{display:flex;gap:8px;align-items:center;margin-top:12px;border-left:4px solid var(--or);padding:6px 10px;background:var(--panel2);border-radius:0 10px 10px 0}
+.reader .sent.evid,.dline.evid{background:light-dark(#fff1c2,#4a3c12)}
+.meform{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.me2{margin:0 0 12px}.me2 summary{cursor:pointer}
+.rlin{display:flex;gap:8px;margin-top:8px}#rlconv .bub.you:has(.rlin) [data-a=recme]{display:none}.rlin input{flex:1;min-width:0}
+/* dialogue playback: a soft fill shows the line; on your turn it turns warm, with a mic and a bar for the time left */
+.convo .dline{position:relative;overflow:hidden;transition:background .25s}
+.convo .dline.speaking{box-shadow:none!important;background:light-dark(#e3ebfd,#243050)!important;border-color:transparent}
+.convo .dline.yourturn{box-shadow:none!important;background:light-dark(#ffeadb,#3a2a1c)!important;border-color:transparent}
+.convo .dline.yourturn::after{content:''!important;float:none!important;margin:0!important;position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--or);transform-origin:left;animation:drain var(--pause,3s) linear forwards}
+@keyframes drain{to{transform:scaleX(0)}}
+.turnmic{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--or);color:#fff;margin-left:8px;vertical-align:middle}.turnmic svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.convo .dline.yourturn::after{display:none}}
+.bub .row{flex-wrap:nowrap}.bub .row>span{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -423,6 +461,7 @@ details.later{margin:12px 0;padding:10px 14px;border-radius:var(--r);background:
 <script src="talk.js"></script>
 <script src="gloss.js"></script>
 <script src="gramx.js"></script>
+<script src="learn.js"></script>
 <script src="addunit.js"></script>
 <script src="units/u05.js"></script>
 <script src="units/u06.js"></script>
@@ -1529,7 +1568,7 @@ function renderQuiz() {
     inner = `<div class="q">${qText(it.e[1])}</div>
     <form data-f="qtypem" class="row" style="flex-wrap:nowrap"><input type="text" id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" ${a ? `disabled value="${esc(a.input)}"` : ''} aria-label="Answer" placeholder="Type your answer"><button class="blue" ${a ? 'disabled' : ''}>${Q.test ? 'Save answer' : 'Check'}</button></form>
     ${a ? '' : '<p class="row"><button class="sm ghost" data-a="showopts">Show choices</button></p>'}`;
-  } else if (type === 'o' && typedOK && !Q.showTiles) {
+  } else if (type === 'o' && typedOK && !Q.showTiles && !it.tiles) {
     const bank = Q.bank || (Q.bank = shuffle(it.e[1].split('|')));
     inner = `<div class="q">Write the sentence, using all these words</div>
     <div class="tiles">${bank.map(w => `<span class="chip" style="display:inline-block;padding:8px 12px;margin:4px;border:1px solid var(--line);border-radius:10px">${esc(w)}</span>`).join('')}</div>
@@ -2135,11 +2174,11 @@ const A = {
   lds4: b => { st.ld.s4 = b.dataset.s; V.ladder(); },
   ldshplay: async () => { const LD = st.ld, u = units.find(x => x.id === LD.u), d = uDlg(u), run = LD.shRun = Date.now();
     stopFlag = false; setPlaying(1);
-    const mark = (i, cls) => document.querySelectorAll('.dline').forEach((el, j) => { el.classList.toggle('speaking', j === i && cls === 's'); el.classList.toggle('yourturn', j === i && cls === 't'); if (j === i && cls === 's') el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    const mark = (i, cls, ms) => document.querySelectorAll('.dline').forEach((el, j) => { el.classList.toggle('speaking', j === i && cls === 's'); if (!(j === i && cls === 't')) endTurn(el); else if (!el.classList.contains('yourturn')) yourTurnMark(el, ms); if (j === i && cls === 's') el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
     const alive = () => !stopFlag && LD.shRun === run && view === 'ladder';
     try { for (let i = 0; i < d.lines.length && alive(); i++) {
       mark(i, 's'); await say(d.lines[i][1], { who: d.lines[i][0] }); if (!alive()) break;
-      mark(i, 't'); const wait = 900 + d.lines[i][1].length * 75; // time to repeat the line
+      const wait = 900 + d.lines[i][1].length * 75; mark(i, 't', wait); // time to repeat the line
       for (let t = 0; t < wait && alive(); t += 100) await new Promise(r => setTimeout(r, 100));
       const f = $('#lpfill'), n = LD.shN || 0; if (f) f.style.width = Math.min(3, n + (i + 1) / d.lines.length) / 3 * 100 + '%';
       if (i === d.lines.length - 1 && alive()) { LD.shN = n + 1; if (LD.shN >= 3) { ladderMark(u.id, 2); gain(5, 'speak'); } }
@@ -3400,7 +3439,7 @@ function scriptConvHTML(u) {
     const informal = L.some(l => /\b(du|dich|dir)\b/i.test(l[1])) && !L.some(l => /\b(Ihnen|Ihre?n?)\b|\b\w+en Sie\b/.test(l[1]));
     SC.repPhrase = informal ? ['Entschuldigung, kannst du das wiederholen?', 'Kannst du bitte langsamer sprechen?'][Math.floor(Math.random() * 2)] : REPAIR[Math.floor(Math.random() * 2)][0]; }
   const shown = L.slice(0, SC.i), done = SC.i >= L.length, pending = !done && SC.rep >= 0 && SC.rep < SC.i && !SC.repOk;
-  const others = () => shuffle(dialogues.filter(x => x.id !== d.id).flatMap(x => x.lines.filter(l => l[0] === 1).map(l => l[1]))).slice(0, 2);
+  const others = () => (((window.NL_LEARN || {})[u.id] || {}).no || {})[SC.i] || shuffle(dialogues.filter(x => x.id !== d.id).flatMap(x => x.lines.filter(l => l[0] === 1).map(l => l[1]))).slice(0, 2);
   if (pending && !SC.ropts) SC.ropts = shuffle([SC.repPhrase, ...others()]);
   if (!done && !SC.opts) SC.opts = shuffle([L[SC.i][1], ...others()]);
   const tw = (talkOf(u) || {}).twist, twAsk = done && tw && !SC.twOk;
@@ -3423,13 +3462,13 @@ function quickHTML(u) {
   const c = talkOf(u); if (!c || !(c.quick || []).length) return '';
   const Q = st.lq && st.lq.u === u.id ? st.lq : (st.lq = { u: u.id, res: {} });
   const nQ = c.quick.length, focus = Q.on != null ? Q.on : Math.min(Q.f || 0, nQ - 1);
-  return `<h3 style="margin:18px 0 4px">⏱️ Quick answers: 20 seconds each</h3><p class="small muted" style="margin:0 0 6px">You hear a question, then you have 20 seconds to answer out loud. No preparing, no script. Then compare with an example and rate yourself.</p><div class="row" style="justify-content:space-between"><b class="small">⏱️</b><span class="row" style="gap:6px">${focus > 0 && Q.on == null ? `<button class="ghost sm" data-a="lqf" data-i="${focus - 1}">← Previous</button>` : ''}${focus < nQ - 1 && Q.on == null ? `<button class="${(Q.res[focus] || {}).end ? 'blue' : 'ghost'} sm" data-a="lqf" data-i="${focus + 1}">Next question →</button>` : ''}</span></div>` + c.quick.map(([q, en, model], i) => {
+  return `<h3 style="margin:18px 0 4px">⏱️ Quick answers</h3><div class="row" style="justify-content:flex-end"><span class="row" style="gap:6px">${focus > 0 && Q.on == null ? `<button class="ghost sm" data-a="lqf" data-i="${focus - 1}">← Previous</button>` : ''}${focus < nQ - 1 && Q.on == null ? `<button class="${(Q.res[focus] || {}).end ? 'blue' : 'ghost'} sm" data-a="lqf" data-i="${focus + 1}">Next question →</button>` : ''}</span></div>` + c.quick.map(([q, en, model], i) => {
     if (i !== focus) return '';
     const R = Q.res[i] || {}, on = Q.on === i;
     return `<div class="card" style="margin:8px 0"><div class="row" style="gap:8px;flex-wrap:nowrap"><b>${i + 1}.</b>${playBtn(q, 'sm')}<details style="flex:1"><summary class="small">Show the question</summary>${esc(q)} <span class="small muted">(${esc(en)})</span></details>${R.rate ? `<span class="tag ok">${['', '😕', '🙂', '😊'][R.rate]}</span>` : ''}</div>
-    ${on ? `<div class="row" style="gap:14px;margin-top:10px"><span class="cring" style="--p:${Math.min(1, (Date.now() - Q.t0) / 20000)}"><b id="lqtime">${Math.max(0, 20 - Math.round((Date.now() - Q.t0) / 1000))}</b></span><span class="recdot">Recording</span><span class="small muted" style="flex:1">${D ? 'Speak now…' : 'Answer out loud now…'} <span id="lqheard">${esc(Q.text || '')}</span></span><button class="pri sm" data-a="lqstop">${STOPI} Stop recording</button></div>`
+    ${on ? `<div class="row" style="gap:14px;margin-top:10px"><span class="cring" style="--p:${Math.min(1, (Date.now() - Q.t0) / (lqSecs(model) * 1000))}"><b id="lqtime">${Math.max(0, lqSecs(model) - Math.round((Date.now() - Q.t0) / 1000))}</b></span><span class="recdot">Recording</span><span class="small muted" style="flex:1">${D ? 'Speak now…' : 'Answer out loud now…'} <span id="lqheard">${esc(Q.text || '')}</span></span><button class="pri sm" data-a="lqstop">${STOPI} Stop recording</button></div>`
       : R.end ? `<div style="margin-top:8px">${R.text ? `<p class="small" style="margin:0"><b>Heard:</b> ${esc(R.text)}</p>` : ''}<p class="small" style="margin:4px 0">${playBtn(model, 'sm')} <b>Example:</b> ${esc(model)}</p><div class="row" style="gap:6px"><span class="small">How did it go?</span><button class="ghost sm" data-a="lqrate" data-i="${i}" data-r="1">😕 Hard</button><button class="ghost sm" data-a="lqrate" data-i="${i}" data-r="2">🙂 OK</button><button class="ghost sm" data-a="lqrate" data-i="${i}" data-r="3">😊 Easy</button><button class="ghost sm" data-a="lqgo" data-i="${i}">↻ Again</button></div></div>`
-      : `<div class="row" style="margin-top:8px"><button class="blue sm" data-a="lqgo" data-i="${i}" ${Q.on != null ? 'disabled' : ''}>${PLAYI} Hear the question and start 20 s</button></div>`}</div>`;
+      : `<div class="row" style="margin-top:8px"><button class="blue sm" data-a="lqgo" data-i="${i}" ${Q.on != null ? 'disabled' : ''}>${PLAYI} ${lqSecs(model)} s</button></div>`}</div>`;
   }).join('');
 }
 function lqStop() {
@@ -3544,7 +3583,7 @@ V.ladder = () => {
   <details class="small muted" style="margin:6px 0 10px"><summary>What does the % score mean?</summary><p style="margin:6px 0 0">It is the share of your words that the speech recognition understood. A high score means you were understood. It does not measure accent, melody or stress, so also listen to the model, record yourself and compare. Without a microphone you can say it out loud and tick it yourself.</p></details>
   ${stage(1, 'Listen and repeat', 'Three lines from the dialogue', `<div class="wflow"><span><b>1</b> Listen</span><i>→</i><span><b>2</b> Say it</span><i>→</i><span><b>3</b> Compare</span></div>` + lines.map((t, i) => `<div class="lrow ${(LD.rl || 0) === i ? 'sel' : ''}"><div class="row" style="gap:8px;flex-wrap:nowrap">${playBtn(t, 'sm')}<span style="flex:1">${esc(t)}</span>${LD.rep[i] ? `<span class="tag ${LD.rep[i] >= 70 ? 'ok' : ''}">${LD.rep[i] === 100 && !D ? '✓' : LD.rep[i] + '%'}</span>` : ''}<button class="mic needs-mic sm" data-a="ldrep" data-i="${i}" aria-label="Say it">${MIC}</button>${D ? '' : `<button class="sm ghost" data-a="ldrepself" data-i="${i}">I said it</button>`}<button class="sm ghost" data-a="ldrl" data-i="${i}">Compare</button></div></div>`).join('') + `<div class="cmpbox"><b>3 · Compare:</b> <span class="muted">${esc(lines[LD.rl || 0])}</span>${recUI(lines[LD.rl || 0])}</div>`)}
   ${stage(2, 'Shadowing', 'Listen to a line, then say it in the pause', `<div class="lplayer"><button class="play big" data-a="ldshplay" aria-label="Play, with a pause after each line">${PLAYI}</button><div class="lpinfo"><span id="dlgnow" class="small">${'●'.repeat(Math.min(LD.shN || 0, 3))}${'○'.repeat(3 - Math.min(LD.shN || 0, 3))}</span><div class="lpbar"><i id="lpfill" style="width:${Math.min(LD.shN || 0, 3) / 3 * 100}%"></i></div></div></div>
-    ${chatTranscript(d, [])}<div class="row" style="margin-top:12px">${L[2] ? '<span class="tag ok">✓ Done</span>' : '<button class="ghost" data-a="ldmark" data-k="2">✓ I shadowed it 3 times</button>'}</div>`)}
+    ${chatTranscript(d, [])}${L[2] ? '<div class="row" style="margin-top:12px"><span class="tag ok">✓ Done</span></div>' : ''}`)}
   ${stage(4, 'Conversation', AI ? (rp.title || 'Role-play') : 'First scripted (' + d.title + ')' + (talkOf(u) ? ', then free' : ''), (() => { const free = talkOf(u) && LD.s4 === 'free', scDone = st.sc && st.sc.u === u.id && st.sc.i >= d.lines.length;
     const tabs = talkOf(u) ? `<span class="segctl" role="tablist" style="margin-bottom:12px"><button class="${free ? '' : 'on'}" data-a="lds4" data-s="script">1 · Scripted</button><button class="${free ? 'on' : ''}" data-a="lds4" data-s="free">2 · Free conversation</button></span>` : '';
  if (free) return tabs + talkHTML(u);
@@ -3689,7 +3728,7 @@ Return JSON: {"points": [true/false for each of the 3 points], "clear": 0-2, "co
   lqgo: async b => { const u = units.find(x => x.id === st.ld.u), Q = st.lq, i = +b.dataset.i, q = talkOf(u).quick[i]; if (Q.on != null) return; st.ld.open = 3; st.ld.part = 3;
     Q.res[i] = {}; Q.text = ''; Q.on = i; Q.t0 = Date.now() + 60000; V.ladder(); await say(q[0]); if (Q.on !== i) return; Q.t0 = Date.now();
     if (D) micStart(null, t => { Q.text = t; const el = $('#lqheard'); if (el) el.textContent = t; }, () => { });
-    V.ladder(); Q.tick = setInterval(() => { const el = $('#lqtime'), l = 20 - Math.round((Date.now() - Q.t0) / 1000); if (el) { el.textContent = Math.max(0, l); el.parentElement.style.setProperty('--p', Math.min(1, (Date.now() - Q.t0) / 20000)); } if (l <= 0) lqStop(); }, 300); },
+    V.ladder(); Q.tick = setInterval(() => { const T = lqSecs(q[2]), el = $('#lqtime'), l = T - Math.round((Date.now() - Q.t0) / 1000); if (el) { el.textContent = Math.max(0, l); el.parentElement.style.setProperty('--p', Math.min(1, (Date.now() - Q.t0) / (T * 1000))); } if (l <= 0) lqStop(); }, 300); },
   lqstop: () => lqStop(),
   lqrate: b => { const u = units.find(x => x.id === st.ld.u), Q = st.lq, i = +b.dataset.i; Q.res[i] = { ...Q.res[i], rate: +b.dataset.r }; gain(2, 'speak'); if (talkOf(u).quick.every((_, k) => (Q.res[k] || {}).rate)) ladderMark(u.id, 3); V.ladder(); },
   tkmic: b => micStart(b, t => { const el = $('#tkin'); if (el) el.value = t; }, said => { if (said && said.trim()) { const u = units.find(x => x.id === st.ld.u); talkAnswer(u, said); V.ladder(); setTimeout(() => { const el = $('#tkin'); el && el.focus(); }, 50); } }),
@@ -4105,6 +4144,168 @@ document.addEventListener('submit', e => { const f = e.target.dataset && e.targe
   if (f === 'dict') { const L = st.l, a = L.ans; if (a && a.pct === 100) autoNext(() => st.l.ans === a && view === 'listen', () => A.dnext()); }
   if (f === 'prod') { const W = st.w, r = W.res; if (r && r.kind === 'ok') autoNext(() => st.w.res === r && view === 'words', () => doGrade(r.sug)); } });
 { const f = V.produce; V.produce = () => { f(); const P = st.p; if (P && P.fb && P.fb.ok && P.items && P.auto !== P.i) { P.auto = P.i; const i = P.i; autoNext(() => st.p === P && P.i === i && P.fb && view === 'produce', () => A.pnext()); } }; }
+/* ====================== Learning round (as in the Dutch app): welcome, settings, phone tabs, unit map, fairer marking, plausible choices, evidence, own answers ====================== */
+const LEARN = id => (window.NL_LEARN || {})[id] || {};
+const IC = {
+  map: ICO('<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>', 0),
+  book: ICO('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>', 0),
+  pen: ICO('<path d="M4 20h4L19 9l-4-4L4 16z"/>', 0),
+  more: ICO('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'),
+  check: ICO('<path d="M5 12l5 5 9-10"/>', 0)
+};
+
+/* 1 · welcome: one question. Settings: four short groups, no explanations */
+{ const os = openSettings; openSettings = function (first) {
+  if (first) { modal(`<h2>Willkommen!</h2><p>Where are you starting?</p><div class="lvpick">${[['A0', 'New to German'], ['A1', 'A few basics'], ['A2', 'Simple conversations'], ['B1', 'Intermediate']].map(([v, n]) => `<button class="ghost" data-a="pick_level" data-v="${v}">${n}<small>${v}</small></button>`).join('')}</div>`); return; }
+  os(first);
+  const box = $('#mbox');
+  if ($('#pName') && !$('#pCountry')) $('#pName').closest('.pref').insertAdjacentHTML('afterend', `<div class="pref"><label for="pCountry">Country (in German)</label><input type="text" id="pCountry" value="${esc((S.profile || {}).country || '')}" placeholder="Syrien"></div>`);
+  box.querySelectorAll('.pref .small.muted, .pref span.muted, p.small.muted, hr').forEach(x => x.remove());
+  box.querySelectorAll('h3').forEach(h => h.remove());
+  const fold = (title, ids) => { const els = [...new Set(ids.map(i => box.querySelector('#' + i)).filter(Boolean).map(e => e.closest('.pref')).filter(Boolean))]; if (!els.length) return; const d = document.createElement('details'); d.className = 'setfold'; d.innerHTML = `<summary>${title}</summary>`; els[0].before(d); els.forEach(e => d.appendChild(e)); };
+  fold('Learning', ['sLevel', 'sNew', 'sTyped', 'sWeek', 'sLock', 'sTheme']);
+  fold('Sound', ['sVoice', 'sV1', 'sV2', 'sRate']);
+  fold('About you', ['pName', 'pCountry', 'pCity', 'pJob', 'pHob', 'pFam', 'pGoal']);
+  fold('AI tutor', ['sKey', 'sModel']);
+}; }
+A.pick_level = b => { S.settings.level = b.dataset.v; S.settings.onboarded = true; S.settings.decks = null; save(); closeModal(); route(); };
+{ const se = saveExtra; saveExtra = function () { const had = !!$('#pName'), c = $('#pCountry') ? $('#pCountry').value.trim() : (S.profile || {}).country || ''; se(); if (had) S.profile = { ...(S.profile || {}), country: c }; }; }
+
+/* 2 · phone: a tab bar at the bottom instead of the crowded header */
+const tabbar = document.createElement('nav'); tabbar.id = 'tabbar'; tabbar.setAttribute('aria-label', 'Main'); document.body.appendChild(tabbar);
+function drawTabs() {
+  const T = [['home', IC.map, 'Kurs'], ['words', IC.book, 'Wörter'], ['grammar', IC.pen, 'Grammatik']], here = inUnit() ? 'home' : view;
+  tabbar.innerHTML = T.map(([v, i, n]) => `<button data-a="tab" data-v="${v}" class="${here === v ? 'on' : ''}">${i}<span>${n}</span></button>`).join('') + `<button data-a="moretabs" class="${T.some(t => t[0] === here) ? '' : 'on'}">${IC.more}<span>Mehr</span></button>`;
+}
+A.tab = b => { st.unit = null; st.uk = null; if (b.dataset.v === 'words') st.w.q = null; if (b.dataset.v === 'grammar') { st.g.lesson = null; st.g.quiz = null; } closeModal(); go(b.dataset.v); };
+A.moretabs = () => modal(`<h2>Mehr</h2><div class="moregrid">${NAV.slice(3).filter(n => n[0] !== 'clips' || clipList().length).map(([k, de, en]) => `<button class="ghost" data-a="tab" data-v="${k}">${esc(de)}<small>${esc(en)}</small></button>`).join('')}<button class="blue" data-a="settings">Settings</button></div>`);
+
+/* sidebar: the unit you are in, its steps as drop-downs, each with its parts (replaces the drop-down in the part bar on computers) */
+function drawUnitMap() {
+  const nav = $('#nav'); if (!nav) return; const old = $('#umap'); if (old) old.remove();
+  const u = st.unit && units.find(x => x.id === st.unit); if (!u || !inUnit() || view === 'home') return;
+  const steps = uSteps(u), X = partPos();
+  const html = steps.map(s => { const P = stepParts(u, s.k), cur = s.k === st.uk, dn = stepDone(u, s.k);
+    const parts = P.length > 1 ? `<div class="umparts">${P.map((p, j) => `<button class="${cur && X && X.i === j ? 'on' : ''}" data-a="umpart" data-k="${s.k}" data-i="${j}">${esc(p.n)}</button>`).join('')}</div>` : '';
+    return parts ? `<details class="umstep ${cur ? 'cur' : ''}" ${cur ? 'open' : ''}><summary>${dn ? '✓ ' : ''}${esc(s.n)}</summary>${parts}</details>`
+      : `<button class="umstep1 ${cur ? 'cur' : ''}" data-a="umpart" data-k="${s.k}" data-i="0">${dn ? '✓ ' : ''}${esc(s.n)}</button>`; }).join('');
+  nav.insertAdjacentHTML('beforeend', `<div id="umap"><div class="umhead">Unit ${unum(u)} · ${esc(u.title)}</div>${html}</div>`);
+}
+A.umpart = b => { const u = units.find(x => x.id === st.unit), k = b.dataset.k, j = +b.dataset.i; if (!u) return;
+  if (k !== st.uk) A.ustep({ dataset: { k } }); const P = stepParts(u, k); if (P.length > 1 && P[j]) P[j].go(); window.scrollTo(0, 0); drawUnitMap(); };
+{ const r = route; route = function () { r(); drawTabs(); drawUnitMap(); }; }
+new MutationObserver(() => { const s = (st.unit || '') + (st.uk || '') + view + ((partPos() || {}).i ?? ''); if (s !== drawUnitMap.sig) { drawUnitMap.sig = s; drawUnitMap(); drawTabs(); } }).observe(main, { childList: true });
+
+/* 3 · word review: the card and the buttons, nothing else */
+{ const rc = renderCard; renderCard = function () { rc(); if (!st.w.q || !curCard()) return;
+  main.querySelectorAll(':scope > p.small, .flash > p.muted:not(.small), .head .muted.small').forEach(x => x.remove());
+  main.querySelectorAll('.grades small').forEach(s => { s.textContent = s.textContent.replace(/ · \d$/, ''); });
+  const m = main.querySelector('.flash p.small.muted'); if (m) m.innerHTML = m.innerHTML.replace(/^Missing: /, '');
+}; }
+
+/* 4 · fairer marking: the usual word orders are accepted, and without the AI check you can overrule it */
+const vnorm = s => norm(s).replace(/[.,!?;:"“”„«»()…]/g, ' ').replace(/\s+/g, ' ').trim();
+function variants(s) {
+  const out = new Set([vnorm(s)]);
+  const time = '(heute|morgen|gestern|jetzt|dann|danach|spaeter|oft|manchmal|immer|abends|morgens|mittags|nachmittags|sonntags|samstags|montags|bald|zuerst|leider|deshalb|trotzdem|vielleicht|naechste woche|letzte woche|am wochenende|im sommer|im winter|seit \\S+ \\S+)';
+  const subj = '(ich|du|er|sie|es|wir|ihr|man)';
+  for (const v of [...out]) {
+    let m = v.match(new RegExp(`^${subj} (\\S+) ${time}( .+)?$`)); if (m) out.add(`${m[3]} ${m[2]} ${m[1]}${m[4] || ''}`);
+    m = v.match(new RegExp(`^${time} (\\S+) ${subj}( .+)?$`)); if (m) out.add(`${m[3]} ${m[2]} ${m[1]}${m[4] || ''}`);
+  }
+  for (const v of [...out]) { out.add(v.replace(/\bzu dem\b/g, 'zum').replace(/\bzu der\b/g, 'zur').replace(/\bin dem\b/g, 'im').replace(/\bin das\b/g, 'ins').replace(/\ban dem\b/g, 'am').replace(/\bbei dem\b/g, 'beim').replace(/\bvon dem\b/g, 'vom')); }
+  return out;
+}
+{ const aq = answerQuiz; answerQuiz = function (ok, extra) {
+  const Q = st.g.quiz, it = Q && Q.items[Q.i];
+  if (!ok && it && it.e[0] === 't' && extra && extra.input) { const got = variants(extra.input); if (String(it.e[2]).split('|').some(a => [...variants(a)].some(v => got.has(v)))) ok = true; }
+  aq(ok, extra);
+}; }
+{ const rq = renderQuiz; renderQuiz = function () { rq(); const Q = st.g.quiz, it = Q && Q.items[Q.i], a = Q && Q.ans;
+  if (!AI && a && !a.ok && it && it.e[0] === 't' && !Q.test && !Q.place) { const nx = main.querySelector('#nextq'); if (nx && !main.querySelector('[data-a=myok]')) nx.insertAdjacentHTML('afterend', `<button class="ghost" data-a="myok">${IC.check} I was right</button>`); } }; }
+A.myok = () => { const Q = st.g.quiz, it = Q.items[Q.i], a = Q.ans; if (!a || a.ok) return; a.ok = true;
+  if (!a.retry) { Q.score++; const p = Q.per[it.l.id]; if (p) p[0]++; Q.mist = (Q.mist || []).filter(x => x.input !== a.input); }
+  (S.reports = S.reports || []).push({ d: dkey(), w: `Check this translation (${it.l.title}): ${String(it.e[1]).replace(/<[^>]+>/g, '')}`, note: a.input }); save(); renderQuiz(); };
+
+/* 5 · gist: the right summary and two close ones written for the unit */
+{ const gs = gistScreen; gistScreen = function () { const d = dialogues.find(x => x.id === st.l.dlg), u = d && units.find(x => x.dlg === d.id), alt = u && LEARN(u.id).gist;
+  const G = st.gist || (st.gist = {}), g = d && (G[d.id] || (G[d.id] = {})); if (g && !g.opts && alt) g.opts = shuffle([d.title, ...alt]); gs(); }; }
+
+/* 8 · wrong answer in reading or listening: show the line that holds the answer */
+function showEvidence(line, el) {
+  const q = main.querySelector('.pane-q .quiz') || main.querySelector('.pane-q'); if (!q || q.querySelector('.evidence')) return;
+  q.insertAdjacentHTML('beforeend', `<div class="evidence">${playBtn(line, 'sm')}<span>${esc(line)}</span></div>`);
+  if (el) { el.classList.add('evid'); el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+}
+{ const rt = renderText; renderText = function () { rt(); const R = st.r, t = allTexts().find(x => x.id === R.open), u = t && units.find(x => x.text === t.id); if (!u) return;
+  const i = R.qv, a = R.qa[i], qz = qList('t', t)[i], key = ((LEARN(u.id).ev || {}).t || [])[i]; if (a == null || !qz || a === +qz.c || !key) return;
+  const k = vnorm(key), sent = [...main.querySelectorAll('#reader .sent')].find(s => vnorm(s.textContent).includes(k));
+  const full = sentsOf(t.text.replace(/\n+/g, ' ')).find(s => vnorm(s).includes(k)) || key;
+  showEvidence(sent ? sent.textContent : full, sent); }; }
+{ const vl = V.listen; V.listen = () => { vl(); const L = st.l, d = L.tab === 'dlg' && dialogues.find(x => x.id === L.dlg), u = d && units.find(x => x.dlg === d.id); if (!u || !main.querySelector('.pane-q')) return;
+  const i = L.qv, a = L.qa && L.qa[i], qz = qList('d', d)[i]; if (a == null || !qz || a === +qz.c) return;
+  const l = d.lines[((LEARN(u.id).ev || {}).d || [])[i]]; if (l) showEvidence(l[1], main.querySelector(`.dline[data-li="${((LEARN(u.id).ev || {}).d || [])[i]}"]`)); }; }
+
+/* 7 + 9 · sentence writing: two word-order puzzles, then new sentences with the unit's words, and two from earlier units */
+{ const sb = startBuild; startBuild = function (u) {
+  const L = LEARN(u.id); if (!L.new) return sb(u);
+  const pl = { id: 'build-' + u.id, title: 'Sentences: ' + u.title, ex: [] };
+  const tr = s => { const [en, ...de] = s.split('|').filter(Boolean); return { e: ['t', en, de.join('|'), ''], l: pl, part: 2, nbKey: 'bd:' + en }; };
+  const order = (L.order || []).map((s, i) => { const keep = s.startsWith('^'), alts = s.replace(/^\^/, '').split('||'), w = alts[0].replace(/[.,?!]/g, '').split(' ');
+    if (!keep) w[0] = w[0].charAt(0).toLowerCase() + w[0].slice(1);
+    return { e: ['o', w.join('|'), alts.join('||'), ''], l: pl, part: 2, tiles: true, nbKey: 'wo:' + u.id + i }; });
+  const earlier = shuffle(units.slice(0, units.indexOf(u)).flatMap(x => LEARN(x.id).new || [])).slice(0, 2);
+  startQuiz([...order, ...shuffle([...L.new.map(tr), ...earlier.map(tr)])], 'Write sentences · ' + u.title, null); st.g.quiz.build = u.id; V.grammar();
+}; }
+
+/* 6 · real life: your own details in the model answers; Done only after every turn is typed or recorded */
+function personal(line, u) {
+  const p = S.profile || {}, me = LEARN(u.id).me || {};
+  const sw = (from, to) => { if (from && to) line = line.split(from).join(to); };
+  const sur = n => (n || '').trim().split(/\s+/).pop(), spell = n => [...n.toUpperCase()].join('-');
+  if (me.name && p.name && sur(me.name) !== sur(p.name)) sw(spell(sur(me.name)), spell(sur(p.name)));
+  sw(me.name, p.name); if (me.name && p.name && me.name.includes(' ')) sw(sur(me.name), sur(p.name)); sw(me.country, p.country); sw(me.city, p.city); sw(me.job, p.job);
+  return line;
+}
+{ const vt = V.transfer; V.transfer = () => {
+  const u = units.find(x => x.id === st.unit), T = u && transfers[u.id];
+  if (T && T.conv && !T._orig) T._orig = T.conv.map(l => l.slice());
+  if (T && T._orig) T.conv = T._orig.map(l => l[0] === 1 ? [1, personal(l[1], u), l[2]] : l);
+  vt(); if (!u || !T || !$('#rlconv')) return;
+  const p = S.profile || {}, F = st.tf, ans = F.ans || (F.ans = {}), said = F.said || (F.said = {}), done = unitState(u.id).done.transfer;
+  const vb = main.querySelector('.vbar'); if (vb) vb.insertAdjacentHTML('afterend', `<details class="me2 card" ${p.name ? '' : 'open'}><summary><b>About you</b> <span class="small muted">used in the example answers</span></summary><div class="meform">${[['name', 'Name'], ['country', 'Country'], ['city', 'Town'], ['job', 'Job']].map(([k, n]) => `<input type="text" data-me="${k}" value="${esc(p[k] || '')}" placeholder="${n}" aria-label="${n}">`).join('')}</div></details>`);
+  const C = T.conv || [];
+  main.querySelectorAll('#rlconv .bub.r.you').forEach((b, n) => { const idx = C.map((l, j) => [l, j]).filter(([l]) => l[0] === 1)[n]; if (!idx) return; const j = idx[1];
+    b.insertAdjacentHTML('beforeend', `<div class="rlin"><input type="text" data-rl="${j}" value="${esc(ans[j] || '')}" placeholder="Your answer…" aria-label="Your answer" autocomplete="off">${D ? `<button class="micb ghost sm needs-mic" data-a="rlmic" data-i="${j}" aria-label="Speak">${MICI}</button>` : ''}</div>`); });
+  rlRefresh(u);
+}; }
+const rlCount = u => { const C = (transfers[u.id] || {}).conv || [], F = st.tf || {}, ans = F.ans || {}, said = F.said || {}; const mine = C.map((l, j) => [l, j]).filter(([l]) => l[0] === 1);
+  return [mine.filter(([l, j]) => (ans[j] || '').trim().length > 1 || said[l[1]]).length, mine.length]; };
+function rlRefresh(u) { const b = main.querySelector('[data-a=tfdone]'); if (!b) return; const [n, t] = rlCount(u), all = (st.tf.goals || []).length ? (transfers[u.id].goals || []).every((g, k) => st.tf.goals[k]) : true;
+  b.disabled = n < t || !all; b.innerHTML = `${IC.check} Done${n < t ? ` · ${n}/${t} turns` : ''}`; }
+document.addEventListener('input', e => { const ds = e.target.dataset || {}; if (ds.rl == null || view !== 'transfer') return; const u = units.find(x => x.id === st.unit); if (!u) return; (st.tf.ans = st.tf.ans || {})[ds.rl] = e.target.value; rlRefresh(u); });
+document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.me; if (k) S.profile = { ...(S.profile || {}), [k]: e.target.value.trim() }; });
+let meDirty = false;
+const meRedraw = () => setTimeout(() => { const a = document.activeElement; if (!meDirty || (a && a.dataset && a.dataset.me)) return; meDirty = false; save(); const y = scrollY; V.transfer(); const d = main.querySelector('.me2'); if (d) d.open = true; window.scrollTo(0, y); }, 0);
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.me; if (!k) return; S.profile = { ...(S.profile || {}), [k]: e.target.value.trim() }; meDirty = true; meRedraw(); });
+document.addEventListener('focusout', e => { if (e.target.dataset && e.target.dataset.me) meRedraw(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.me) { meDirty = true; e.target.blur(); } });
+A.rlmic = b => { const u = units.find(x => x.id === st.unit), i = b.dataset.i, el = main.querySelector(`[data-rl="${i}"]`); micStart(b, t => { el.value = t; (st.tf.ans = st.tf.ans || {})[i] = t; rlRefresh(u); }, () => { }); };
+{ const f = A.recme; A.recme = b => { if (view === 'transfer' && st.tf) (st.tf.said = st.tf.said || {})[b.dataset.t] = true; f(b); const u = units.find(x => x.id === st.unit); if (u && view === 'transfer') setTimeout(() => rlRefresh(u), 50); }; }
+{ const f = A.tfgoal; A.tfgoal = el => { f(el); const u = units.find(x => x.id === st.unit); if (u) rlRefresh(u); }; }
+{ const f = A.tfagain; if (f) A.tfagain = b => { if (st.tf) { st.tf.ans = {}; st.tf.said = {}; } f(b); }; }
+
+/* 10 + 11 · repeat the dialogue: one calm signal for your turn, Play all on top, no extra check button */
+async function yourTurnMark(row, ms) {
+  if (!row) return; row.style.setProperty('--pause', ms + 'ms'); row.classList.remove('speaking'); row.classList.add('yourturn');
+  (row.querySelector('.bub') || row).insertAdjacentHTML('beforeend', `<span class="turnmic" role="status" aria-label="Your turn">${MICI}</span>`);
+}
+const endTurn = r => { r.classList.remove('yourturn'); r.querySelectorAll('.turnmic').forEach(x => x.remove()); };
+{ const sv = stopVoice; stopVoice = function () { document.querySelectorAll('.yourturn').forEach(endTurn); sv(); }; }
+
+/* 12 · quick answers: 6 s for a one-sentence answer, 10 s for longer ones */
+const lqSecs = model => String(model).split(/(?<=[.!?])\s+/).filter(Boolean).length > 1 ? 10 : 6;
+
 /* ---------- start ---------- */
 applyTheme();
 indexWords();
