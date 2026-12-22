@@ -203,7 +203,7 @@ rechtlich|legal|behalte ich mir weitere [rechtliche] Schritte vor|I reserve the 
         ['f', 'Mit freundlichen ___', 'Grüßen', 'Closing.'],
         ['f', '___ am 15. Januar habe ich Sie informiert. (already)', 'Bereits', 'bereits = schon.'],
         ['m', 'Greeting if you don\'t know the name:', 'Sehr geehrte Damen und Herren,|Liebe Damen und Herren,|Hallo zusammen,', 0, 'Formal.'],
-        ['m', 'After the greeting comma:', 'hiermit teile ich Ihnen mit …|Hiermit teile ich Ihnen mit …|HIERMIT …', 0, 'Small letter.'],
+        ['m', 'After the comma of the greeting, the letter continues with …', 'a small letter (hiermit …)|a capital letter (Hiermit …)|an empty line and a capital', 0, 'Small letter after the comma.'],
         ['m', 'Most suitable in a complaint:', 'Ich bitte Sie, den Mangel bis zum 5. März zu beseitigen.|Machen Sie das sofort!!!|Vielleicht könnten Sie irgendwann mal kommen?', 0, 'Polite but firm.'],
         ['o', 'ich|bitte Sie|mir|einen Termin|mitzuteilen', 'Ich bitte Sie, mir einen Termin mitzuteilen', 'zu-infinitive.'],
         ['t', 'Yours sincerely', 'Mit freundlichen Grüßen', 'Closing.']],
