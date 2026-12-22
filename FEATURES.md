@@ -95,3 +95,17 @@ Done:
 - [x] Unit test: test mode banner, no live score or feedback until the results; results by skill (already) plus a list of your mistakes with the right answers; repair plan for weak skills (already); reading questions come from the unit's story episode (new text); test + can-do task end in one "Unit complete" screen.
 
 Left out on purpose (agreed): one interface language, a speed control next to every player, hiding Report in a menu, folding useful phrases in Units 1–2, narrow whole-page layouts, recalculating times around a 19-minute video, and new reading/listening material for every unit test.
+
+## Declutter round ("show, don't tell", 22 December 2026, as in the Dutch app)
+- [x] Right answers move on by themselves after 0.45 s on every question type (wrong answers wait); slim one-row top bar on phones.
+- [x] No "Step x of y" / "Part x of y" text, no time estimates; the part menu shows only part names.
+- [x] Key-word cards: tap the card to see the meaning.
+- [x] Spelling practice: type straight into the gap in the sentence; no instructions.
+- [x] Grammar: aligned table columns; no "tap to hear" hints; a quick check in each explanation (3 cells of a table become gaps; Check / Show).
+- [x] First listen is called "Listening for gist", without banners or descriptions.
+- [x] Recording: a mic button only (red while recording); no "No microphone check" notes; speak-a-minute starts with a big mic button.
+- [x] Shadowing: Play pauses after each line long enough to repeat it (the line is marked 🗣️), three rounds.
+- [x] Speaking order: Listen and repeat → Shadowing → Conversation → Answer without a script → Speak for a minute.
+- [x] Pronunciation drill opens right under its own button.
+- [x] Previous / Continue on every page of a unit step, also results screens.
+- [x] Real life: speak is one page: a 15-line conversation per unit (Bürgeramt, bakery, call from the landlord, pharmacy), your turns with mic, 💡 example and your recording next to the model; a bar with the unit's words (tap for the meaning); goals checklist and the optional boss battle at the end.

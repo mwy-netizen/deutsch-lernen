@@ -295,7 +295,7 @@ button{border-radius:var(--r-sm)}
 body.inflow .me .bar,body.inflow #xptxt{display:none}
 /* one lesson progress bar (top): green = done, blue = here, orange stripes = skipped, grey = to do */
 .lprog{display:flex;flex-direction:column;gap:4px;min-width:0}
-.fbwhere .lprog .segs.steps{flex:none;width:min(240px,100%);margin:0}
+.fbwhere .lprog .segs.steps{flex:none;width:240px;max-width:40vw;margin:0}
 @media(max-width:860px){#flowbar{gap:8px}#flowbar .fbwhere{gap:2px 10px}#flowbar .fbwhere>b{font-size:15px}#topbar{flex-wrap:wrap;row-gap:6px}#audiobar{margin-left:0}}
 .seg{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .seg.done{background:var(--ok)!important}
@@ -380,6 +380,17 @@ details.later{margin:12px 0;padding:10px 14px;border-radius:var(--r);background:
 .testbn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--ink);color:var(--bg);border-radius:var(--r);padding:10px 16px;margin:0 0 14px}.testbn .small{opacity:.85}
 .ucomplete{max-width:760px;margin:0 auto;text-align:center}.uc-badge{font-size:56px;line-height:1;margin:8px 0}
 @media(max-width:560px){.lplayer{flex-wrap:wrap}.lplayer [data-a=dshow]{flex-basis:100%}.hsteps{grid-template-columns:1fr 1fr}.hsteps button{font-size:13px;padding:6px 8px}#flowbar [data-v=home]{display:none}}
+@media(max-width:860px){#flowbar > .row{display:none}#abstat{display:none!important}#topbar{flex-wrap:nowrap!important;align-items:center;padding:6px 14px}#flowbar{flex:1 1 auto!important}#flowbar .fbwhere{gap:4px}#audiobar{margin-left:auto;align-self:center}#audiobar select{padding:4px 6px}#audiobar label{display:none}}
+.vcard{cursor:pointer}.vcard .vmean{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.vcard.open .vmean{display:block}.vcard:not(.open)::after{content:'?';float:right;margin-top:-26px;color:var(--mute);font-weight:700}
+.kdsent{font-size:20px;line-height:2}.gapin{display:inline-block;font:inherit;font-weight:700;color:var(--blue);border:0!important;border-bottom:2px solid var(--blue)!important;border-radius:0!important;background:color-mix(in srgb,var(--blue) 6%,transparent)!important;padding:0 4px!important;margin:0 2px;text-align:center;max-width:none!important}
+.lesson table{table-layout:fixed}.lesson table td,.lesson table th{text-align:left;vertical-align:top;padding:8px 12px}
+.lesson table td:first-child,.lesson table th:first-child{width:30%}
+.tcin{font-size:16px;color:var(--ink)}.tcbad{border-bottom-color:var(--bad)!important;background:var(--badbg)!important}.tcok{color:var(--ok);font-weight:700}.tcshow{color:var(--or);font-weight:700}
+.mic.on,.recb.on{background:var(--bad)!important;color:#fff!important}.bigmic{width:72px!important;height:72px!important;min-height:72px!important;border-radius:50%!important}.bigmic svg{width:30px!important;height:30px!important}
+.vbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.vchip{min-height:34px;padding:4px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600;font-size:15px}.vchip .ven{display:none;font-weight:400;color:var(--mute);margin-left:6px}.vchip.open{border-color:var(--blue)}.vchip.open .ven{display:inline}
+.bub.you .recbox{margin-top:6px!important}
+.dline.yourturn{box-shadow:0 0 0 3px color-mix(in srgb,var(--or) 45%,transparent)}.dline.yourturn::after{content:'🗣️';float:right;margin-left:8px}
+@media(max-width:860px){#flowbar .fbwhere{flex-wrap:nowrap;align-items:center}#flowbar .fbwhere>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#flowbar .lprog>.small{display:none}.fbwhere .lprog .segs.steps{width:110px}}
 </style>
 </head>
 <body>
@@ -686,7 +697,7 @@ function recUI(t) {
   if (RS.blocked) return `<p class="small muted recbox" style="margin:8px 0 0">${WEB ? 'Recording needs microphone access. Allow it in your browser (lock icon in the address bar) and reload.' : "Recording yourself isn't available inside Claude. It works in the website version of this app. Tip: until then, use your phone's voice recorder."}</p>`;
   if (!(navigator.mediaDevices && window.MediaRecorder)) return '';
   const mine = RS.t === t && RS.url;
-  return `<div class="row recbox" style="margin:10px 0 0;gap:8px"><button class="ghost sm" data-a="recme" data-t="${esc(t)}">${RS.on && RS.t === t ? STOPI + ' Stop recording' : mine ? MICI + ' Record again' : MICI + ' Record myself'}</button>${mine ? `<button class="blue sm" data-a="recplay">${PLAYI} My voice</button><button class="ghost sm" data-a="say" data-t="${esc(t)}" data-r="1">${PLAYI} Model</button><button class="ghost sm" data-a="recboth" data-t="${esc(t)}">${PLAYI} Model, then me</button>` : '<span class="small muted">Hear yourself next to the model.</span>'}</div>`;
+  return `<div class="row recbox" style="margin:10px 0 0;gap:8px"><button class="mic sm recb ${RS.on && RS.t === t ? 'on' : ''}" data-a="recme" data-t="${esc(t)}" aria-label="${RS.on && RS.t === t ? 'Stop recording' : 'Record yourself'}" title="${RS.on && RS.t === t ? 'Stop recording' : 'Record yourself'}">${RS.on && RS.t === t ? STOPI : MICI}</button>${mine ? `<button class="blue sm" data-a="recplay">${PLAYI} Me</button><button class="ghost sm" data-a="say" data-t="${esc(t)}" data-r="1">${PLAYI} Model</button><button class="ghost sm" data-a="recboth" data-t="${esc(t)}">${PLAYI} Model, then me</button>` : ''}</div>`;
 }
 function recRefresh() { const t = RS.t; document.querySelectorAll('[data-a=recme]').forEach(b => { if (b.dataset.t === t) { const box = b.closest('.recbox'); if (box) box.outerHTML = recUI(t); } }); }
 function recStop() { clearTimeout(RS.timer); if (RS.rec && RS.rec.state === 'recording') RS.rec.stop(); }
@@ -790,7 +801,7 @@ function flowBar() {
   // back/forward live in the part bar under it; here only where you are (unit, step blocks) and the way out
   const stState = (s, j) => j === i ? 'on' : stepDone(u, s.k) ? 'done' : j < i ? 'skip' : '';
   const ssegs = steps.map((s, j) => { const c = stState(s, j); return `<button class="seg sm ${c}" data-a="ugo" data-u="${u.id}" data-k="${s.k}" title="Step ${j + 1}: ${esc(s.n)} (${{ on: 'you are here', done: 'done', skip: 'skipped: not done yet', '': 'to do' }[c]})" aria-label="Step ${j + 1}: ${esc(s.n)}, ${{ on: 'current', done: 'done', skip: 'skipped', '': 'to do' }[c]}"></button>`; }).join('');
-  fb.innerHTML = `<span class="fbwhere"><b>Unit ${unum(u)} · ${esc(u.title)}</b><span class="lprog"><span class="small"><b>Step ${i + 1} of ${steps.length}</b> · ${esc(cur.n)}${done ? ' ✓' : ''}</span><span class="segs steps">${ssegs}</span></span></span>
+  fb.innerHTML = `<span class="fbwhere"><b>Unit ${unum(u)} · ${esc(u.title)}</b><span class="lprog"><span class="small">${esc(cur.n)}${done ? ' ✓' : ''}</span><span class="segs steps">${ssegs}</span></span></span>
   <span class="row" style="gap:8px;flex-wrap:nowrap"><button class="ghost sm" data-a="nav" data-v="home">Course</button>${left ? `<button class="blue sm" data-a="tovids">${VIDI} ${left} video${left > 1 ? 's' : ''} left</button>` : ''}${n && done ? `<button class="pri sm" data-a="unext">${esc(n.label)}</button>` : ''}</span>`;
 }
 function asideH() { const a = document.querySelector('aside'); if (a) document.documentElement.style.setProperty('--asideh', a.offsetHeight + 'px'); }
@@ -917,19 +928,18 @@ V.home = () => {
   const unitHTML = u => { const steps = uSteps(u), n = steps.filter(x => stepDone(u, x.k)).length;
     return `<details class="unitd" id="u-${u.id}" ${u.id === st.open ? 'open' : ''}><summary><span class="tag lv">Unit ${unum(u)}</span> ${lockedBy(u) ? '🔒 ' : (S.boss || {})[u.id] ? '⚔️ ' : ''}<b>${esc(u.title)}</b> <span class="muted small">${esc(u.en)}</span><span class="small muted" style="margin-left:auto">${n === steps.length ? '✓ Done' : `${n}/${steps.length}`}</span></summary>
     <p class="small muted" style="margin:8px 0 4px">You will be able to: ${esc(u.goal)}</p>
-    <ol class="path">${steps.map((x, i) => `<li class="${stepDone(u, x.k) ? 'done' : u === R.u && x.k === R.k ? 'cur' : ''}"><span class="dot">${stepDone(u, x.k) ? '✓' : i + 1}</span><span class="t">${esc(x.n)}: <span class="muted">${esc(x.t)}</span> <span class="small muted">· ${STEPMIN[x.k] || 10} min</span></span><button class="${u === R.u && x.k === R.k ? 'pri' : 'ghost'} sm back" data-a="ugo" data-u="${u.id}" data-k="${x.k}">${stepDone(u, x.k) ? '↺ Again' : 'Open'}</button></li>${STOPAFTER.has(x.k) ? '<li class="stop small muted" style="list-style:none;margin:2px 0 6px 34px">☕ good place to stop</li>' : ''}`).join('')}</ol>
-    <p class="small muted" style="margin:6px 0 0">≈ ${Math.round(steps.reduce((a, x) => a + (STEPMIN[x.k] || 10), 0) / 5) * 5} minutes in total. Your place is always saved.</p>
+    <ol class="path">${steps.map((x, i) => `<li class="${stepDone(u, x.k) ? 'done' : u === R.u && x.k === R.k ? 'cur' : ''}"><span class="dot">${stepDone(u, x.k) ? '✓' : i + 1}</span><span class="t">${esc(x.n)}: <span class="muted">${esc(x.t)}</span></span><button class="${u === R.u && x.k === R.k ? 'pri' : 'ghost'} sm back" data-a="ugo" data-u="${u.id}" data-k="${x.k}">${stepDone(u, x.k) ? '↺ Again' : 'Open'}</button></li>${STOPAFTER.has(x.k) ? '<li class="stop small muted" style="list-style:none;margin:2px 0 6px 34px">☕ good place to stop</li>' : ''}`).join('')}</ol>
     <p class="small" style="margin:10px 0 0"><b>Culture:</b> <span class="muted">${esc(u.culture)}</span></p>${(() => { const ks = ['speak', 'g1', 'g2', 'g3'].filter(k => reqVid(stepVids(u, k))), n = ['speak', 'g1', 'g2', 'g3'].reduce((a, k) => a + stepVids(u, k).length, 0); return n ? `<p class="small" style="margin:8px 0 0">${VIDI} <b>Videos:</b> <span class="muted">${ks.length} short required videos, plus ${n - ks.length} optional extras</span></p>` : ''; })()}</details>`; };
   main.innerHTML = `<div class="calm">
   <h1 style="margin:0">Dein Kurs</h1>
   ${(() => { const nd = rs.filter(x => stepDone(R.u, x.k)).length; return `<div class="next"><span class="tag">${started ? 'Continue where you left off' : 'Start here'}</span><h2>Unit ${unum(R.u)} · ${esc(R.u.title)}</h2>
     <p class="muted" style="margin:0 0 10px">You will be able to: ${esc(R.u.goal)}</p>
-    <div class="row" style="justify-content:space-between;gap:8px"><span class="small"><b>${nd} of ${rs.length} steps done</b></span><span class="small muted">≈ ${Math.round(rs.reduce((a, x) => a + (stepDone(R.u, x.k) ? 0 : STEPMIN[x.k] || 10), 0) / 5) * 5} min left</span></div>
+    <div class="row" style="justify-content:space-between;gap:8px"><span class="small"><b>${nd} of ${rs.length} steps done</b></span></div>
     <div class="bar" style="margin:6px 0 14px"><i style="width:${nd / rs.length * 100}%;background:var(--ok)"></i></div>
     <ol class="hsteps">${rs.map((x, i) => `<li class="${stepDone(R.u, x.k) ? 'done' : i === ri ? 'cur' : ''}"><button data-a="ugo" data-u="${R.u.id}" data-k="${x.k}" title="${esc(x.t)}"><span class="dot">${stepDone(R.u, x.k) ? '✓' : i + 1}</span>${esc(x.n)}</button></li>`).join('')}</ol>
-    <div class="row" style="align-items:center;gap:14px"><button class="pri" data-a="ugo" data-u="${R.u.id}" data-k="${R.k}">${started ? 'Continue' : 'Start'}: ${esc(rs[ri].n)} →</button><span class="small muted">≈ ${STEPMIN[R.k] || 10} min</span></div></div>`; })()}
+    <div class="row" style="align-items:center;gap:14px"><button class="pri" data-a="ugo" data-u="${R.u.id}" data-k="${R.k}">${started ? 'Continue' : 'Start'}: ${esc(rs[ri].n)} →</button></div></div>`; })()}
   <h3 style="margin:18px 0 6px">Also due today</h3>
-  ${bkReminderHTML()}${(() => { const errs = (S.errs || []).length, nbDue = errs && (S.nbLast || 0) <= dnum() - 7, rc = retentionDue(); return `${nbDue ? `<div class="card row" style="justify-content:space-between;margin-bottom:10px"><div><b>Practise your mistakes</b><div class="small muted">${errs} saved mistakes · ≈ 3 min</div></div><button class="blue" data-a="nbreview">Start</button></div>` : ''}${rc ? `<div class="card row" style="justify-content:space-between;margin-bottom:10px"><div><b>${rc.__k === 30 ? 'One-month' : 'One-week'} check: Unit ${unum(rc)}</b><div class="small muted">Do you still know it a ${rc.__k === 30 ? 'month' : 'week'} later? 8 questions · ≈ 3 min</div></div><button class="blue" data-a="retcheck" data-u="${rc.id}" data-k="${rc.__k}">Start</button></div>` : ''}${reopenedGrammar().slice(0, 2).map(l => `<div class="card row" style="justify-content:space-between;margin-bottom:10px;border:2px solid var(--or)"><div><b>🔁 Grammar to practise again: ${esc(l.title)}</b><div class="small muted">You missed it in a delayed check. Pass its practice again (80%) to close it.</div></div><button class="blue" data-a="lesson" data-id="${l.id}">Practise</button></div>`).join('')}`; })()}
+  ${bkReminderHTML()}${(() => { const errs = (S.errs || []).length, nbDue = errs && (S.nbLast || 0) <= dnum() - 7, rc = retentionDue(); return `${nbDue ? `<div class="card row" style="justify-content:space-between;margin-bottom:10px"><div><b>Practise your mistakes</b><div class="small muted">${errs} saved mistakes</div></div><button class="blue" data-a="nbreview">Start</button></div>` : ''}${rc ? `<div class="card row" style="justify-content:space-between;margin-bottom:10px"><div><b>${rc.__k === 30 ? 'One-month' : 'One-week'} check: Unit ${unum(rc)}</b><div class="small muted">Do you still know it a ${rc.__k === 30 ? 'month' : 'week'} later? 8 questions</div></div><button class="blue" data-a="retcheck" data-u="${rc.id}" data-k="${rc.__k}">Start</button></div>` : ''}${reopenedGrammar().slice(0, 2).map(l => `<div class="card row" style="justify-content:space-between;margin-bottom:10px;border:2px solid var(--or)"><div><b>🔁 Grammar to practise again: ${esc(l.title)}</b><div class="small muted">You missed it in a delayed check. Pass its practice again (80%) to close it.</div></div><button class="blue" data-a="lesson" data-id="${l.id}">Practise</button></div>`).join('')}`; })()}
   <div class="card row" style="justify-content:space-between;margin-bottom:22px"><div><b>Daily review</b><div class="small muted">${due.length + nn ? `${due.length} to review · ${nn} new` : 'No words due right now ✓'}${grammar.some(l => (S.gram[l.id] || {}).done) && S.dailyG !== dkey() ? ' · then 4 grammar items' : ''} · ≈ ${L.known} words known (${L.label})</div></div>
     <button class="${due.length + nn ? 'blue' : 'ghost'}" data-a="daily" ${due.length + nn || (grammar.some(l => (S.gram[l.id] || {}).done) && S.dailyG !== dkey()) ? '' : 'disabled'}>Start review</button></div>
   <details class="card" style="margin:0 0 22px"><summary><b>Extra practice</b> <span class="small muted">today's mixed lesson, speed round, snack, Helga, missions, recordings</span></summary><div style="margin-top:12px">${todayHTML()}${homeExtra()}</div></details>
@@ -948,27 +958,25 @@ V.course = V.home;
 V.transfer = () => {
   const u = units.find(x => x.id === st.unit), T = u && transfers[u.id];
   if (!T) return go('home');
-  const F = st.tf || (st.tf = { stage: 0 }), done = unitState(u.id).done.transfer;
-  const line = (who, t) => `<div class="card" style="margin:12px 0"><div class="small muted">${esc(who)} says:</div><div class="row" style="flex-wrap:nowrap;gap:10px;margin-top:6px">${playBtn(t, 'sm')}<b style="font-size:20px">${esc(t)}</b></div></div>`;
-  const answerBox = m => `<p class="muted" style="margin:6px 0">Answer out loud, in full sentences. Don't look anything up first.</p>${recUI(m)}`;
-  const mine = m => (RS.urls || {})[m] ? `<button class="ghost sm" data-a="recplayt" data-t="${esc(m)}">${PLAYI} Your answer</button>` : '';
-  const steps = ['First question', 'Change of plan', 'Compare and check'], qn = Math.min(F.stage, 2);
-  const prog = `<ol class="wsteps">${steps.map((n, i) => `<li class="${i < qn ? 'done' : i === qn ? 'on' : ''}"><button tabindex="-1"><b>${i < qn ? '✓' : i + 1}</b> ${n}</button></li>`).join('<li class="sep" aria-hidden="true">→</li>')}</ol>`;
-  const goalsList = `<ul style="margin:4px 0 0">${T.goals.map(g => `<li>${esc(g)}</li>`).join('')}</ul>`;
-  let body = '';
-  if (F.stage === 0) body = `<div class="card"><b>Situation</b><p style="margin:4px 0 10px">${esc(T.sit)}</p><b>Your goals</b>${goalsList}</div>` + line(T.who, T.open) + answerBox(T.m1) + `<div class="row actions"><button class="pri" data-a="tfnext">I've answered →</button></div>`;
-  else if (F.stage === 1) body = `<details class="card" style="margin:0 0 6px"><summary class="small"><b>Situation and goals</b> (tap to see them again)</summary><p style="margin:6px 0">${esc(T.sit)}</p>${goalsList}</details><p class="small muted">✓ You answered the first question. Now something changes…</p>` + line(T.who, T.twist) + answerBox(T.m2) + `<div class="row actions"><button class="pri" data-a="tfnext">I've answered →</button></div>`;
-  else { const G = F.goals || [], all = T.goals.every((g, k) => G[k]);
-    body = `<p class="muted" style="margin-top:0">Yours doesn't need to be the same as the model. Listen to yourself next to it: is the verb second? Did you use the words from this unit?</p>
-    <div class="card" style="margin:10px 0"><div class="small muted">To: “${esc(T.open)}”</div><div class="row" style="flex-wrap:nowrap;gap:10px;margin-top:6px">${playBtn(T.m1, 'sm')}<span style="font-size:18px">${esc(T.m1)}</span></div><div class="row" style="margin-top:8px">${mine(T.m1)}</div></div>
-    <div class="card" style="margin:10px 0"><div class="small muted">To: “${esc(T.twist)}”</div><div class="row" style="flex-wrap:nowrap;gap:10px;margin-top:6px">${playBtn(T.m2, 'sm')}<span style="font-size:18px">${esc(T.m2)}</span></div><div class="row" style="margin-top:8px">${mine(T.m2)}</div></div>
-    <div class="card goalck"><b>Did you reach your goals?</b>${T.goals.map((g, k) => `<label class="row" style="gap:8px;margin:6px 0;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-a="tfgoal" data-k="${k}" ${G[k] ? 'checked' : ''} ${done ? 'disabled' : ''}> ${esc(g)}</label>`).join('')}</div>
-    ${done ? `<div class="card" style="border:2px solid var(--ok);margin-top:12px"><h2 style="margin:0">Gut gemacht! 🎉</h2><p>This step is done.</p><div class="row">${nextBtn()}</div></div>` : `<div class="row actions"><button class="pri" data-a="tfdone" ${all ? '' : 'disabled'}>✓ I reached my goals</button><button class="ghost" data-a="tfagain">Try again</button><span class="small muted">${all ? '' : 'Tick every goal you reached. Missed one? Try again.'}</span></div>`}
-    <div class="card bossopt"><div><b>${BOSS[u.id] || '👾'} Optional challenge: boss battle</b><div class="small muted">Timed, and it gets harder. Not needed to finish this step.</div></div><button class="ghost" data-a="bossgo" data-u="${u.id}">${(S.boss || {})[u.id] ? 'Fight again' : 'Start'}</button></div>`; }
-  main.innerHTML = `<div class="head"><div><h1>${esc(T.title)}</h1><p class="muted">Real life: use this unit's German on your own, in a new situation.</p></div></div>
-  <div style="max-width:min(960px,100%)">${inUnit() ? '' : prog}
-  ${F.stage === 0 && AI ? `<p style="margin:0 0 4px"><button class="blue" data-a="tfchat">Do it as a live conversation with the AI partner →</button></p><p class="small muted" style="margin:0 0 10px">Or practise on your own below.</p>` : ''}
-  ${body}</div>`;
+  const F = st.tf && st.tf.u === u.id ? st.tf : (st.tf = { u: u.id, rv: 1, show: {}, goals: [] }), done = unitState(u.id).done.transfer;
+  const C = T.conv || [[0, T.open, ''], [1, T.m1, ''], [0, T.twist, ''], [1, T.m2, '']], end = F.rv >= C.length - 1;
+  // the unit's useful words that occur in this conversation: tap for the meaning
+  const N = cqNorm(C.map(l => l[1]).join(' ')), inC = w => { const a = cqNorm(String(w.nl).replace(/^(der|die|das|ein|eine) /, '')).split(' ')[0]; return a && N.includes(a.slice(0, Math.max(4, a.length - 2))); };
+  const V2 = (u.words.filter(inC).length >= 6 ? u.words.filter(inC) : u.words).slice(0, 16);
+  const vbar = `<div class="vbar">${V2.map((w, k) => `<button class="vchip" data-a="vchip" data-i="${k}" data-t="${esc(w.nl)}">${esc(w.nl)}<span class="ven">${esc(w.en)}</span></button>`).join('')}</div>`;
+  const who = String(T.who).replace(/^an? /, '').split(',')[0];
+  const bub = (l, j) => l[0] === 0
+    ? `<div class="bub l"><span class="who" style="color:var(--de)">${esc(who.charAt(0).toUpperCase() + who.slice(1))}</span><div class="row" style="gap:8px;flex-wrap:nowrap;align-items:flex-start">${playBtn(l[1], 'sm')}<span>${esc(l[1])}${l[2] ? `<details class="small muted"><summary>English</summary>${esc(l[2])}</details>` : ''}</span></div></div>`
+    : `<div class="bub r you"><span class="who" style="color:var(--het)">You</span>${F.show[j] ? `<div class="row" style="gap:8px;flex-wrap:nowrap;align-items:flex-start">${playBtn(l[1], 'sm')}<span>${esc(l[1])}</span></div>` : `<button class="ghost sm" data-a="tfshow" data-i="${j}" title="Show an example answer">💡</button>`}${recUI(l[1])}</div>`;
+  const lines = C.slice(0, F.rv + 1).map(bub).join('');
+  const G = F.goals, all = T.goals.every((g, k) => G[k]);
+  const finish = end ? `<div class="card goalck" style="margin-top:16px">${T.goals.map((g, k) => `<label class="row" style="gap:8px;margin:6px 0;cursor:pointer;flex-wrap:nowrap"><input type="checkbox" data-a="tfgoal" data-k="${k}" ${G[k] ? 'checked' : ''} ${done ? 'disabled' : ''}> ${esc(g)}</label>`).join('')}</div>
+    ${done ? `<div class="card" style="border:2px solid var(--ok);margin-top:12px"><h2 style="margin:0">Gut gemacht! 🎉</h2><div class="row" style="margin-top:8px">${nextBtn()}</div></div>` : `<div class="row actions"><button class="pri" data-a="tfdone" ${all ? '' : 'disabled'}>✓ Done</button><button class="ghost" data-a="tfagain">↻ Again</button></div>`}
+    <div class="card bossopt"><div><b>${BOSS[u.id] || '👾'} Boss battle</b> <span class="small muted">optional</span></div><button class="ghost" data-a="bossgo" data-u="${u.id}">${(S.boss || {})[u.id] ? 'Fight again' : 'Start'}</button></div>` : `<div class="row" style="margin-top:12px"><button class="pri" data-a="tfnext">→</button></div>`;
+  main.innerHTML = `<h1 style="margin-bottom:4px">${esc(T.title)}</h1><p class="small muted" style="margin:0 0 12px">${esc(T.sit)}</p>${vbar}
+  ${AI ? `<p style="margin:0 0 8px"><button class="ghost sm" data-a="tfchat">Live conversation with the AI partner →</button></p>` : ''}
+  <div class="convo chatbox" id="rlconv" style="max-width:760px">${lines}</div>${finish}`;
+  const last = $('#rlconv') && $('#rlconv').lastElementChild; if (last && F.scroll) { last.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); F.scroll = false; }
 };
 
 /* ----- optional extras: stories, weekly mission, skills check ----- */
@@ -1349,13 +1357,14 @@ function renderLesson() {
   if (inUnit() && /^g\d$/.test(st.uk || '')) return renderUnitLesson(l, g);
   main.innerHTML = `${backUnit()}<p><button class="ghost sm" data-a="glist">← All lessons</button></p>
   <div class="lesson"><span class="tag lv">${LVL(l.level)}</span><h1 style="margin-top:10px">${esc(l.title)}</h1><p class="big" style="font:600 19px Archivo">Goal: ${esc(l.goal)}</p>
-  <p class="small muted">Tap any blue German example to hear it.</p>${woHTML(l.id)}${l.body}
+  ${woHTML(l.id)}<div class="gbody">${l.body}</div>
   ${vidReqHTML(gramClips(l), VIDI + ' Video explanations of this grammar', 'The same rule explained by a German teacher. One short video is required; the others are optional extras.')}
   <div class="card" style="margin-top:20px;border:2px solid var(--blue)"><b>Your path through this lesson</b><ol class="small" style="margin:6px 0 10px"><li>Practice: ${(n => n > 12 ? `12 exercises, a different mix from ${n} each time` : `${n} exercises`)(l.ex.filter(e => e[0] !== 't').length)}</li><li>Translate: ${Math.min(5, lessonTrans(l).length)} English sentences into German, using this grammar</li><li>Score 80% or more, then on to the next step</li></ol>
   <div class="row"><button class="pri" data-a="practice" data-id="${l.id}">Start →</button>${g.best != null ? `<span class="muted small">Best score ${g.best}%</span>` : ''}${reportBtn('Grammar lesson: ' + l.title)}</div></div>
   <details style="margin-top:18px"><summary class="small muted">Extra (optional): write your own sentences, ask the tutor</summary><div class="row needs-ai" style="margin-top:10px"><button class="ghost" data-a="pfree" data-id="${l.id}">Write your own sentence</button></div>
   <div class="card needs-ai" style="margin-top:26px"><h3>Ask the tutor about this topic</h3><p class="small muted">E.g. "Why is it 'das Mädchen' if it's a girl?" or "Give me five more examples".</p>
   <form data-f="askg"><textarea id="gq" style="min-height:70px" placeholder="Your question…"></textarea><div class="row" style="margin-top:8px"><button class="blue">Ask</button></div></form><div id="gout"></div></div></details></div>`;
+  tableCheck();
 }
 function uTextStr(u) { const t = uText(u); return t ? String(t.easy && !(st.r || {}).hard ? t.easy : t.text) : ''; }
 function lessonExamples(u, l, which) {
@@ -1368,6 +1377,15 @@ function lessonExamples(u, l, which) {
 // Short lesson titles for the page heading; the long title stays as the one-line explanation under it.
 const GSHORT = { praesens: 'Present tense', wfragen: 'Questions', artikel: 'der, die, das', akkusativ: 'Accusative', moechte: 'möchte & mögen', plural: 'Plurals', possessiv: 'mein, dein, Ihr', trennbar: 'Separable verbs', wo: 'Where is it?', modal: 'Modal verbs', zeit: 'um, am, im', imperativ: 'Imperative' };
 const gShort = l => GSHORT[l.id] || l.title;
+// Quick check built into the explanation: 3 cells of the lesson's tables become gaps to fill in.
+function tableCheck() {
+  const cells = [...document.querySelectorAll('#main .gbody table tr:not(:first-child) td:not(:first-child)')].filter(td => { const t = td.textContent.trim(); return t && t.length <= 14 && !/[,:;(]/.test(t) && !td.querySelector('input'); });
+  const tabs = [...new Set(cells.map(td => td.closest('table')))].filter(t => new Set(cells.filter(td => td.closest('table') === t).map(td => td.parentElement)).size >= 3);
+  const tab = tabs.find(t => t.classList.contains('conj')) || tabs[0]; if (!tab) return; // all gaps in one table
+  const pick = []; for (const td of shuffle(cells.filter(td => td.closest('table') === tab))) { if (pick.length >= 3) break; if (!pick.some(x => x.parentElement === td.parentElement)) pick.push(td); }
+  pick.forEach(td => { const ans = td.textContent.trim(); td.dataset.ans = ans; td.innerHTML = `<input type="text" class="gapin tcin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Fill in the table" style="width:${Math.max(4, ans.length + 2)}ch">`; });
+  tab.insertAdjacentHTML('afterend', `<div class="row tcrow" style="gap:8px;margin:-4px 0 14px"><button class="blue sm" data-a="tcheck2">Check the table</button><span class="small" id="tcres"></span></div>`);
+}
 function renderUnitLesson(l, g) {
   const u = units.find(x => x.id === st.unit), gi = u.gram.indexOf(l.id), ex = lessonExamples(u, l, gi === 1 ? 'dlg' : 'text');
   const vids = gramClips(l), left = reqVid(vids) && !clipDone(vids[0].id) ? 1 : 0, nPr = l.ex.filter(e => e[0] !== 't').length, nTr = lessonTrans(l).length;
@@ -1375,8 +1393,9 @@ function renderUnitLesson(l, g) {
   const next = left ? `<button class="pri" data-a="gvid" data-id="${l.id}">Next: Video →</button>` : g.done ? `${nextBtn()}<button class="ghost" data-a="practice" data-id="${l.id}">Practise again</button>` : `<button class="pri" data-a="practice" data-id="${l.id}">Next: Practice →</button>`;
   main.innerHTML = `<div class="lesson"><span class="tag lv">${LVL(l.level)}</span><h1 style="margin-top:10px">${esc(gShort(l))}</h1><p class="muted" style="margin:0 0 14px">${esc(l.goal)}</p>
   <div class="gsplit"><div>${ex.list && ex.list.length ? `<div class="card" style="margin:0 0 12px"><b>${ex.from === 'text' ? 'You read this in the text' : 'You heard this in the dialogue'}</b><ul style="margin:6px 0 0">${ex.list.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}</div>
-  <div><p class="small muted" style="margin-top:0">Tap any blue German example to hear it.</p>${woHTML(l.id)}${l.body}
+  <div>${woHTML(l.id)}<div class="gbody">${l.body}</div>
   <div class="row actions" style="gap:10px;align-items:center">${next}${reportBtn('Grammar lesson: ' + l.title)}</div></div></div></div>`;
+  tableCheck();
 }
 function startBuild(u) {
   const ws = shuffle(u.words.filter(w => w.ex && w.exEn && w.ex.split(' ').length >= 3 && w.ex.split(' ').length <= 12)).slice(0, 8);
@@ -1388,7 +1407,7 @@ function startBuild(u) {
 // One listening player for dialogues: play/stop, which line is playing, a progress line, transcript toggle.
 function lplayerHTML(d, showBtn) {
   return `<div class="lplayer"><button class="play big" data-a="dplay" aria-label="Play the dialogue">${PLAYI}</button>
-  <div class="lpinfo"><span id="dlgnow" class="small">${d.who.length} speakers · ${d.lines.length} lines · press play</span><div class="lpbar"><i id="lpfill"></i></div></div>
+  <div class="lpinfo"><span id="dlgnow" class="small"></span><div class="lpbar"><i id="lpfill"></i></div></div>
   ${showBtn ? `<button class="ghost sm" data-a="dshow">${st.l.show ? 'Hide' : 'Show'} transcript</button>` : ''}</div>`;
 }
 // The transcript as a conversation: one bubble per line, the speaker's name, and a button to replay that line.
@@ -1400,7 +1419,7 @@ function gistScreen() {
   const d = dialogues.find(x => x.id === st.l.dlg), G = st.gist || (st.gist = {}), g = G[d.id] || (G[d.id] = {});
   if (!g.opts) { const others = shuffle(dialogues.filter(x => x.id !== d.id && x.level === d.level).map(x => x.title)).slice(0, 2); g.opts = shuffle([d.title, ...others]); }
   const right = g.opts.indexOf(d.title);
-  main.innerHTML = `<div class="lesson">${stageHTML(1, 'First listen: the big picture', 'No transcript. Just get the main idea.')}<h1 style="margin-top:4px">The big picture</h1><p class="muted">${d.who.length} people are talking: ${d.who.map(esc).join(' and ')}. Listen once without reading. Don't worry about every word.</p>
+  main.innerHTML = `<div class="lesson"><h1 style="margin-top:4px">Listening for gist</h1>
   ${lplayerHTML(d, false)}
   <div class="quiz"><div class="q">What is this conversation about?</div><div class="opts">${g.opts.map((o, i) => `<button data-a="gistpick" data-i="${i}" class="${g.ans != null ? (i === right ? 'right' : i === g.ans ? 'wrong' : '') : ''}" ${g.ans != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
   ${g.ans != null ? `<p style="margin-top:12px">${g.ans === right ? '✓ Yes, that is the situation.' : `It's <b>${esc(d.title)}</b>. Listen again for the main idea.`}</p><div class="row" style="margin-top:12px"><button class="pri" data-a="gistnext" data-id="${d.id}">Next: detail questions →</button></div>` : `<div class="row" style="margin-top:12px"><button class="ghost" data-a="gistnext" data-id="${d.id}">Skip →</button></div>`}</div></div>`;
@@ -1408,22 +1427,22 @@ function gistScreen() {
 // Spelling practice after the key-words recap: type each key word into the gap in its example sentence.
 // A word typed wrong comes back at the end until it is typed right once. Right the first time also starts the word in your review.
 const kdNorm = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[.,!?;:"“”„()…]/g, ' ').replace(/\s+/g, ' ').trim();
-function kdGap(w) { let ex = w.ex, out = '', pos = 0; for (const z of spans(w).slice().sort((a, b) => a.s - b.s)) { out += esc(ex.slice(pos, z.s)) + '<span style="display:inline-block;min-width:70px;border-bottom:2px solid var(--blue);text-align:center">&nbsp;?&nbsp;</span>'; pos = z.e; } return out + esc(ex.slice(pos)); }
+function kdGap(w) { let ex = w.ex, out = '', pos = 0, k = 0; for (const z of spans(w).slice().sort((a, b) => a.s - b.s)) { const len = z.e - z.s; out += esc(ex.slice(pos, z.s)) + `<input type="text" class="gapin" ${k++ ? '' : 'id="kdin"'} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word" style="width:${Math.max(4, len + 2)}ch">`; pos = z.e; } return out + esc(ex.slice(pos)); }
 function drillScreen(k) {
   const u = units.find(x => x.id === st.unit), key = u.id + ':' + k, L = kwList(u, k).filter(w => w.cz && w.ex);
   const DR = st.kd = st.kd && st.kd.key === key ? st.kd : { key, q: shuffle(L.map(w => w.nl)), first: {}, res: null, n: L.length };
-  const head = `<div class="lesson"><span class="tag">Spelling practice</span><h1 style="margin-top:10px">Type the missing word</h1><p class="muted">Each key word in its sentence. Type it, don't choose it: that is how you learn the spelling. A word you get wrong comes back at the end.</p>`;
+  const head = `<div class="lesson"><h1 style="margin-top:4px">Spelling practice</h1>`;
   if (!L.length) { main.innerHTML = head + `<p>No sentences to practise in this step.</p><div class="row" style="margin-top:20px">${nextBtn()}</div></div>`; return; }
   if (!DR.q.length) {
     const ok = Object.values(DR.first).filter(Boolean).length;
     main.innerHTML = head + `<div class="card" style="margin-top:14px;border:2px solid var(--blue)"><h2 style="margin:0">✓ All ${DR.n} words typed correctly</h2><p>${ok} of ${DR.n} right the first time.${ok < DR.n ? ' The others come back in your daily word practice.' : ''}</p><div class="row"><button class="ghost" data-a="kdagain">↻ Practise again</button>${nextBtn()}</div></div></div>`; return;
   }
   const w = L.find(x => x.nl === DR.q[0]), n = spans(w).length, R = DR.res, done = DR.n - DR.q.length;
-  main.innerHTML = head + `<p class="small muted">${done} of ${DR.n} done</p>
-  <div class="card" style="margin-top:8px"><div class="row" style="gap:8px;flex-wrap:nowrap">${playBtn(w.ex, 'sm')}<span style="font-size:20px;line-height:1.6">${R ? esc(w.ex) : kdGap(w)}</span></div>
-  <p class="small muted" style="margin:8px 0 0">Meaning: <b>${esc(w.en)}</b>${n > 1 ? ' · 2 gaps: type both words, with a space' : ''}${w.exEn ? `<br>${esc(w.exEn)}` : ''}</p>
+  main.innerHTML = head + `<div class="bar" style="max-width:420px"><i style="width:${done / DR.n * 100}%"></i></div>
+  <div class="card" style="margin-top:12px"><div class="row" style="gap:8px;flex-wrap:nowrap;align-items:center">${playBtn(w.ex, 'sm')}<span class="kdsent">${R ? esc(w.ex) : kdGap(w)}</span></div>
+  <p class="small muted" style="margin:8px 0 0">${esc(w.en)}${w.exEn ? ` · ${esc(w.exEn)}` : ''}</p>
   ${R ? `<p style="margin:12px 0 0">${R.ok ? '✓ Right!' + (R.cap ? ' ' + R.cap : '') : `✗ You typed <b style="text-decoration:line-through">${esc(R.said)}</b>. Correct: <b>${esc(parts(w).join(' '))}</b>. It comes back at the end.`}</p><div class="row" style="margin-top:10px"><button class="pri" data-a="kdnext" id="kdgo">Next →</button></div>`
-      : `<div class="row" style="gap:8px;margin-top:12px"><input type="text" id="kdin" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1;font-size:18px" placeholder="Type the missing word${n > 1 ? 's' : ''}"><button class="blue" data-a="kdcheck">Check</button></div><p class="small muted" style="margin:6px 0 0">Press Enter to check. <button class="ghost sm" data-a="kdshow">I don't know</button></p>`}</div></div>`;
+      : `<div class="row" style="gap:8px;margin-top:12px"><button class="blue" data-a="kdcheck">Check</button><button class="ghost sm" data-a="kdshow">I don't know</button></div>`}</div></div>`;
   setTimeout(() => { const el = $('#kdin') || $('#kdgo'); el && el.focus(); }, 30);
 }
 const rerenderKd = () => (view === 'read' ? V.read() : V.listen());
@@ -1449,9 +1468,9 @@ function kwScreen(k, recap) {
   if (k === 'listen') { const o = new Set(other.map(w => w.nl)); const nw = L.filter(w => !o.has(w.nl)); if (nw.length >= 4) L = nw; }
   if (L.length < 4) L = k === 'read' ? u.words.slice(0, Math.ceil(u.words.length / 2)) : u.words.slice(Math.ceil(u.words.length / 2));
   if (recap) {
-    main.innerHTML = `<div class="lesson"><span class="tag">${k === 'read' ? 'After reading' : 'After listening'}</span><h1 style="margin-top:10px">Key words: did you guess them?</h1><p class="muted">${L.length} words from the ${k === 'read' ? 'text' : 'dialogue'}. Say each one, think of what it means, then check. They are in your daily word practice already.</p>
-    <div class="grid2" style="margin-top:12px">${L.map(w => `<div class="card"><div class="row" style="gap:10px;flex-wrap:nowrap">${playBtn(w.nl, 'sm')}<b class="say" data-a="say" data-t="${esc(w.nl)}" style="cursor:pointer;color:var(--blue);font-size:19px">${wordHTML(w.nl)}</b></div>${w.ex ? `<div class="small" style="margin-top:4px"><span class="say" data-a="say" data-t="${esc(w.ex)}" style="cursor:pointer">${esc(w.ex)}</span></div>` : ''}
-      <details style="margin-top:6px"><summary class="small">Check the meaning</summary><b>${esc(w.en)}</b>${w.exEn ? `<div class="small muted">${esc(w.exEn)}</div>` : ''}</details></div>`).join('')}</div>
+    main.innerHTML = `<div class="lesson"><h1 style="margin-top:4px">Key words: did you guess them?</h1>
+    <div class="grid2" style="margin-top:12px">${L.map(w => `<div class="card vcard" data-a="vflip" tabindex="0" role="button" aria-label="Show the meaning of ${esc(w.nl)}"><div class="row" style="gap:10px;flex-wrap:nowrap">${playBtn(w.nl, 'sm')}<b style="color:var(--blue);font-size:19px">${wordHTML(w.nl)}</b></div>${w.ex ? `<div class="small" style="margin-top:4px">${esc(w.ex)}</div>` : ''}
+      <div class="vmean"><b>${esc(w.en)}</b>${w.exEn ? `<div class="small muted">${esc(w.exEn)}</div>` : ''}</div></div>`).join('')}</div>
     <div class="row" style="margin-top:20px">${nextBtn()}</div></div>`;
     return;
   }
@@ -1500,7 +1519,7 @@ function renderQuiz() {
   }
   const correct = type === 'm' ? it.e[2].split('|')[it.e[3]] : type === 'o' ? it.e[2].split('||')[0] : type === 's' ? it.e[2] : it.e[2].split('|')[0];
   const why = type === 'm' ? it.e[4] : it.e[3];
-  main.innerHTML = `${Q.test ? `<div class="testbn"><b>📝 Test mode</b> <span class="small">No hints and no feedback until the end, like a real exam. Take your time.</span></div>` : ''}<div class="head"><div><h2 style="margin:0">${esc(Q.title)}</h2><span class="small muted">${Q.test ? `Question ${Q.i + 1} of ${Q.total || Q.items.length}` : Q.parts ? (it.part === 2 ? `<b>Translate</b> · ${Q.i - Q.parts[0] + 1} of ${Q.parts[1]}` : `<b>Practice</b> · ${Q.i + 1} of ${Q.parts[0]}`) + ` · ${Q.score} right` : `Question ${Q.i + 1} of ${Q.total || Q.items.length} · ${Q.score} right`}</span></div>${Q.lessonId ? `<span class="row" style="gap:8px"><button class="ghost sm" data-a="gref" data-id="${Q.lessonId}">📖 Rule</button>${inUnit() ? '' : `<button class="ghost sm" data-a="lesson" data-id="${Q.lessonId}">← Back to the explanation</button>`}</span>` : `<button class="ghost sm" data-a="quitquiz">Exit exercise</button>`}</div>
+  main.innerHTML = `${Q.test ? `<div class="testbn"><b>📝 Test mode</b> <span class="small">No hints and no feedback until the end, like a real exam. Take your time.</span></div>` : ''}<div class="head"><div><h2 style="margin:0">${esc(Q.title)}</h2><span class="small muted">${Q.test ? '' : Q.parts ? (it.part === 2 ? '<b>Translate</b>' : '<b>Practice</b>') : ''}</span></div>${Q.lessonId ? `<span class="row" style="gap:8px"><button class="ghost sm" data-a="gref" data-id="${Q.lessonId}">📖 Rule</button>${inUnit() ? '' : `<button class="ghost sm" data-a="lesson" data-id="${Q.lessonId}">← Back to the explanation</button>`}</span>` : `<button class="ghost sm" data-a="quitquiz">Exit exercise</button>`}</div>
   <div class="bar" style="max-width:min(960px,100%)"><i style="width:${Q.i / (Q.total || Q.items.length) * 100}%"></i></div>
   <div class="quiz">${Q.mixed || Q.test || Q.place ? `<span class="tag">${esc(it.l.title)}</span>` : ''}${it.say ? `<div class="row" style="margin:8px 0">${playBtn(it.say)}<button class="ghost sm" data-a="say" data-t="${esc(it.say)}" data-r="0.7">Slow</button></div>` : ''}${inner}
   ${a && type === 'w' ? `<div class="res ${a.ok ? 'ok' : 'bad'}"><b>${a.ok ? 'Gut!' : 'Not at this level yet.'}</b>${a.fb || ''}<details style="margin-top:8px"><summary>Model answer</summary><p style="white-space:pre-line">${esc(it.e[2])}</p></details></div>
@@ -1633,9 +1652,8 @@ V.listen = () => {
         right = `<div class="quiz" style="margin:0;padding:18px">${qHead({ q, en })}<div class="opts" style="margin-top:12px">${o.split('|').map((x, i) => `<button data-a="dq" data-q="${cur}" data-i="${i}" class="${a != null ? (i === c ? 'right' : a === i ? 'wrong' : '') : ''}" ${a != null ? 'disabled' : ''}>${esc(x)}</button>`).join('')}</div>
         ${a != null ? `<div class="row" style="margin-top:14px;justify-content:space-between"><b style="color:var(--${a === c ? 'ok' : 'bad'})">${a === c ? 'Richtig!' : 'Not quite: the right answer is marked.'}</b><button class="pri" data-a="dqgo" data-q="${allDone && last ? nQ : Math.min(cur + 1, nQ)}">${last ? (allDone ? 'See result →' : 'Next →') : 'Next question →'}</button></div>` : ''}</div>`; }
       body = `${inUnit() ? '' : `${backUnit()}<p><button class="ghost sm" data-a="dlgback">← All dialogues</button></p>`}<div class="row fithead" style="justify-content:space-between;align-items:flex-end;gap:10px"><div><span class="tag lv">${LVL(d.level)}</span><h1 style="margin:6px 0 0">${esc(d.title)}</h1></div></div>
-      ${inUnit() ? stageHTML(2, 'Listen for detail', 'Answer the questions one by one. Open the transcript when you want to check.') : ''}
       <div class="split"><div class="pane-text lpane">${lplayerHTML(d, true)}
-      ${L.show ? `${chatTranscript(d, units.filter(u => u.dlg === d.id).flatMap(u => u.words))}<p class="small muted">${KEYNOTE}</p>` : `<p class="small muted" style="margin:10px 2px 0">Listen first without reading. Answer what you can, then show the transcript to check.</p>`}</div>
+      ${L.show ? `${chatTranscript(d, units.filter(u => u.dlg === d.id).flatMap(u => u.words))}<p class="small muted">${KEYNOTE}</p>` : ''}</div>
       <div class="pane-q"><div class="row" style="justify-content:space-between;margin:0 0 10px"><b>Check your understanding</b><span class="row" style="gap:4px">${dots}</span></div>${right}</div></div>`;
       setTimeout(fitSplit, 0); setTimeout(fitSplit, 250);
     } else body = `<div class="grid3">${dialogues.map(d => `<div class="card click" data-a="dopen" data-id="${d.id}" tabindex="0" role="button"><div class="row" style="justify-content:space-between"><span class="tag lv">${LVL(d.level)}</span>${S.dlg[d.id] != null ? `<span class="tag ok">${S.dlg[d.id]}%</span>` : ''}</div><h3 style="margin-top:10px">${esc(d.title)}</h3><p class="small muted">${d.lines.length} lines · ${d.qs.length} questions</p></div>`).join('')}</div>`;
@@ -1645,7 +1663,7 @@ V.listen = () => {
     body = `<div class="flash" style="margin:0;max-width:640px"><p class="muted">Which word do you hear? <span class="tag">${esc(p[2])}</span></p>
     <button class="play" style="width:72px;height:72px" data-a="say" data-t="${esc(p[tgt])}" data-r="0.9" aria-label="Play word">${PLAY}</button>
     <div class="opts" style="grid-template-columns:1fr 1fr;margin-top:18px">${[0, 1].map(i => `<button style="font-size:26px;text-align:center" data-a="pick" data-i="${i}" class="${ans != null ? (i === tgt ? 'right' : ans === i ? 'wrong' : '') : ''}" ${ans != null ? 'disabled' : ''}>${esc(p[i])}</button>`).join('')}</div>
-    ${ans != null ? `<div class="row" style="justify-content:center;margin-top:14px">${playBtn(p[0], 'sm')} ${esc(p[0])} &nbsp; ${playBtn(p[1], 'sm')} ${esc(p[1])}</div><button class="pri" style="margin-top:14px" data-a="pnext" id="pnext">Next pair</button>` : ''}
+    ${ans != null ? `<div class="row" style="justify-content:center;margin-top:14px">${playBtn(p[0], 'sm')} ${esc(p[0])} &nbsp; ${playBtn(p[1], 'sm')} ${esc(p[1])}</div><button class="pri" style="margin-top:14px" data-a="pairnext" id="pnext">Next pair</button>` : ''}
     <p class="small muted">${L.pscore[0]} / ${L.pscore[1]} right this session. Training your ear for vowel length and sounds like ü, ö and ch makes everything else easier to understand.</p></div>`;
   }
   if (inUnit() && st.uk === 'listen' && L.tab !== 'real') { const ui = units.findIndex(x => x.id === st.unit); if (ui === 2) body = reduceHTML('New in this unit. Before you listen: in fast everyday speech, German speakers shorten small words. Read the pairs and play them, then listen for them in the dialogue and the videos.') + body; }
@@ -1675,7 +1693,7 @@ st.s = { tab: 'shadow', sh: 0, said: '', rp: null, chat: [], wait: false, sound:
 const guidedSpeak = () => !!st.s.src;
 function soundCard(s, P) {
   return `<div class="card"><h3 style="font-size:24px">${esc(s.s)}</h3><p class="small">${esc(s.tip)}</p><div class="chips">${s.w.split('|').map(w => `<button data-a="say" data-t="${esc(w)}" data-r="0.85">${esc(w)}</button>`).join('')}</div>
-    <div class="row needs-mic" style="margin-top:10px"><button class="sm mic" data-a="sndmic" data-s="${esc(s.s)}">${MIC} Test me on these</button>${P.sound && P.sound.s === s.s ? `<span class="small">${P.sound.html}</span>` : ''}</div>${recUI(s.w.split('|').join(', '))}</div>`;
+    <div class="row needs-mic" style="margin-top:10px"><button class="sm mic" data-a="sndmic" data-s="${esc(s.s)}">${MIC}</button>${P.sound && P.sound.s === s.s ? `<span class="small">${P.sound.html}</span>` : ''}</div>${recUI(s.w.split('|').join(', '))}</div>`;
 }
 function shadowBox(s, label, P) {
   return `<div class="flash" style="margin:0;max-width:min(960px,100%);text-align:start">
@@ -1683,7 +1701,7 @@ function shadowBox(s, label, P) {
     <p class="muted small">Listen, then say it out loud 3 times, copying the melody and rhythm.</p>
     <div style="font:700 clamp(22px,3vw,30px) Archivo;margin:14px 0">${esc(s.nl)}</div><div class="muted">${esc(s.en)}</div>
     <div class="row" style="margin:16px 0"><button class="blue" data-a="say" data-t="${esc(s.nl)}" data-r="1">${PLAY} Listen</button><button class="ghost" data-a="say" data-t="${esc(s.nl)}" data-r="0.7">Slow</button>
-    <button class="mic needs-mic" data-a="shmic">${MIC} Say it — check me</button></div>
+    <button class="mic needs-mic" data-a="shmic">${MIC}</button></div>
     ${P.said ? `<div class="res ${P.said.pct >= 90 ? 'ok' : P.said.pct >= 60 ? 'mid' : 'bad'}"><b>Heard: ${P.said.pct}% match</b><div class="diff" style="color:var(--ink);font-size:19px;margin-top:6px">${P.said.html}</div><div class="small muted">Red words weren't recognised. Listen again and focus on those sounds. Speech recognition isn't perfect, so trust your ear too.</div></div>` : ''}
     ${recUI(s.nl)}
     <div class="row" style="margin-top:12px"><span class="muted small">Said it 3 times?</span><button class="pri" data-a="shrate">Next →</button></div></div>`;
@@ -1727,7 +1745,7 @@ V.speak = () => {
     <p class="muted small">1. Listen. 2. Repeat out loud at the same time or just after, copying the melody and rhythm. 3. Repeat 3 times.</p>
     <div style="font:700 clamp(22px,3vw,30px) Archivo;margin:14px 0">${esc(s.nl)}</div><div class="muted">${esc(s.en)}</div>
     <div class="row" style="margin:16px 0"><button class="blue" data-a="say" data-t="${esc(s.nl)}" data-r="1">${PLAY} Listen</button><button class="ghost" data-a="say" data-t="${esc(s.nl)}" data-r="0.7">Slow</button>
-    <button class="mic needs-mic" data-a="shmic">${MIC} Say it — check me</button></div>
+    <button class="mic needs-mic" data-a="shmic">${MIC}</button></div>
     ${P.said ? `<div class="res ${P.said.pct >= 90 ? 'ok' : P.said.pct >= 60 ? 'mid' : 'bad'}"><b>Heard: ${P.said.pct}% match</b><div class="diff" style="color:var(--ink);font-size:19px;margin-top:6px">${P.said.html}</div><div class="small muted">Red words weren't recognised. Listen again and focus on those sounds. Speech recognition isn't perfect, so trust your ear too.</div></div>` : ''}
     ${recUI(s.nl)}
     <div class="row" style="margin-top:12px"><span class="muted small">How did it go?</span><button class="sm g2" data-a="shrate">Needs work</button><button class="sm g3" data-a="shrate">Good</button></div></div>`;
@@ -1735,7 +1753,7 @@ V.speak = () => {
   } else if (P.tab === 'sounds') {
     const only = P.only && P.only.length ? sounds.filter(x => P.only.includes(x.s)) : null;
     body = `<p class="muted">Tap a word to hear it, then say it yourself. Focus on one sound per day; record yourself if you can and compare.</p>${only ? `<p class="row" style="gap:8px"><b>Practising: ${only.map(x => esc(x.s)).join(', ')}</b> <button class="ghost sm" data-a="sndall">Show all sounds</button></p>` : ''}<div class="grid2">${(only || sounds).map(s => `<div class="card"><h3 style="font-size:24px">${esc(s.s)}</h3><p class="small">${esc(s.tip)}</p><div class="chips">${s.w.split('|').map(w => `<button data-a="say" data-t="${esc(w)}" data-r="0.85">${esc(w)}</button>`).join('')}</div>
-    <div class="row needs-mic" style="margin-top:10px"><button class="sm mic" data-a="sndmic" data-s="${esc(s.s)}">${MIC} Test me on these</button>${P.sound && P.sound.s === s.s ? `<span class="small">${P.sound.html}</span>` : ''}</div></div>`).join('')}</div>`;
+    <div class="row needs-mic" style="margin-top:10px"><button class="sm mic" data-a="sndmic" data-s="${esc(s.s)}">${MIC}</button>${P.sound && P.sound.s === s.s ? `<span class="small">${P.sound.html}</span>` : ''}</div></div>`).join('')}</div>`;
   } else {
     if (!AI) body = `<div class="card"><h3>Conversation needs the AI tutor</h3><p>The AI partner isn't available in this view. Meanwhile, use Shadowing, or practise with a real person: many Volkshochschulen and libraries run free Sprachcafés (see Resources).</p></div>`;
     else if (!P.rp) body = `<p class="muted">Pick a situation. Your partner speaks at your level, keeps the conversation going and corrects your mistakes gently. Type, or use the mic.</p><div class="grid3">${roleplays.filter(r => !r.hidden).map(r => `<div class="card click" data-a="rp" data-id="${r.id}" tabindex="0" role="button"><span class="tag lv">${LVL(r.level)}</span><h3 style="margin-top:10px">${esc(r.title)}</h3></div>`).join('')}</div>`;
@@ -1989,8 +2007,10 @@ const A = {
   recplayt: b => { stopVoice(); const u = (RS.urls || {})[b.dataset.t]; if (!u) return; const a = new Audio(u); setPlaying(1); a.onended = a.onerror = () => setPlaying(-1); a.play().catch(() => setPlaying(-1)); RS.audio = a; },
   tfgoal: el => { const F = st.tf; F.goals = F.goals || []; F.goals[+el.dataset.k] = el.checked; V.transfer(); },
   recboth: async b => { stopVoice(); await say(b.dataset.t); await new Promise(r => setTimeout(r, 400)); await recPlay(); },
-  tfnext: () => { st.tf.stage++; V.transfer(); window.scrollTo(0, 0); },
-  tfagain: () => { st.tf.stage = 0; V.transfer(); window.scrollTo(0, 0); },
+  tfnext: () => { const F = st.tf, u = units.find(x => x.id === st.unit), C = (transfers[u.id] || {}).conv || []; F.rv = Math.min(C.length - 1, F.rv + 2); F.scroll = true; V.transfer(); const l = C[F.rv - (C[F.rv] && C[F.rv][0] === 1 ? 1 : 0)]; if (l && l[0] === 0) say(l[1]); },
+  tfshow: b => { st.tf.show[+b.dataset.i] = true; V.transfer(); },
+  vchip: b => { b.classList.toggle('open'); say(b.dataset.t); },
+  tfagain: () => { st.tf = null; V.transfer(); window.scrollTo(0, 0); },
   tfdone: () => { markUnit(u => u.id === st.unit, 'transfer'); V.transfer(); },
   tfchat: () => { const id = 'tf-' + st.unit; A.rp({ dataset: { id } }); go('speak'); },
   xtab: b => { st.x.tab = b.dataset.t; V.extra(); },
@@ -2062,7 +2082,7 @@ const A = {
   dplay: () => {
     const d = dialogues.find(x => x.id === st.l.dlg);
     sayLines(d.lines, i => {
-      const now = $('#dlgnow'); if (now) now.innerHTML = i < 0 ? `${d.who.length} speakers · ${d.lines.length} lines · press play to listen again` : `<b style="color:${d.lines[i][0] ? 'var(--het)' : 'var(--de)'}">${esc(d.who[d.lines[i][0]])}</b> is speaking <span class="muted">· line ${i + 1} of ${d.lines.length}</span>`;
+      const now = $('#dlgnow'); if (now) now.innerHTML = i < 0 ? '' : `<b style="color:${d.lines[i][0] ? 'var(--het)' : 'var(--de)'}">${esc(d.who[d.lines[i][0]])}</b> is speaking`;
       const f = $('#lpfill'); if (f) f.style.width = (i < 0 ? 100 : (i + 1) / d.lines.length * 100) + '%';
       document.querySelectorAll('.dline').forEach((el, j) => { el.classList.toggle('speaking', j === i); if (j === i) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
     });
@@ -2074,20 +2094,30 @@ const A = {
   ldq3: b => { st.ld.q3 = +b.dataset.i; V.ladder(); },
   lqf: b => { st.lq.f = +b.dataset.i; V.ladder(); },
   lds4: b => { st.ld.s4 = b.dataset.s; V.ladder(); },
-  ldshplay: () => { const LD = st.ld, u = units.find(x => x.id === LD.u), d = uDlg(u);
-    sayLines(d.lines, i => {
-      const f = $('#lpfill'), n = LD.shN || 0; if (f) f.style.width = Math.min(3, n + (i < 0 ? 1 : (i + 1) / d.lines.length)) / 3 * 100 + '%';
-      document.querySelectorAll('.dline').forEach((el, j) => { el.classList.toggle('speaking', j === i); if (j === i) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
-      if (i < 0 && !stopFlag) { LD.shN = n + 1; if (LD.shN >= 3) { ladderMark(u.id, 2); gain(5, 'speak'); } if (view === 'ladder') V.ladder(); }
-    }); },
+  ldshplay: async () => { const LD = st.ld, u = units.find(x => x.id === LD.u), d = uDlg(u), run = LD.shRun = Date.now();
+    stopFlag = false; setPlaying(1);
+    const mark = (i, cls) => document.querySelectorAll('.dline').forEach((el, j) => { el.classList.toggle('speaking', j === i && cls === 's'); el.classList.toggle('yourturn', j === i && cls === 't'); if (j === i && cls === 's') el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    const alive = () => !stopFlag && LD.shRun === run && view === 'ladder';
+    try { for (let i = 0; i < d.lines.length && alive(); i++) {
+      mark(i, 's'); await say(d.lines[i][1], { who: d.lines[i][0] }); if (!alive()) break;
+      mark(i, 't'); const wait = 900 + d.lines[i][1].length * 75; // time to repeat the line
+      for (let t = 0; t < wait && alive(); t += 100) await new Promise(r => setTimeout(r, 100));
+      const f = $('#lpfill'), n = LD.shN || 0; if (f) f.style.width = Math.min(3, n + (i + 1) / d.lines.length) / 3 * 100 + '%';
+      if (i === d.lines.length - 1 && alive()) { LD.shN = n + 1; if (LD.shN >= 3) { ladderMark(u.id, 2); gain(5, 'speak'); } }
+    } } finally { mark(-1); setPlaying(-1); if (LD.shRun === run && view === 'ladder') V.ladder(); } },
   sndall: () => { st.s.only = null; V.speak(); },
+  vflip: b => { b.classList.toggle('open'); },
+  tcheck2: () => { const tds = [...document.querySelectorAll('#main td[data-ans]')]; let ok = 0;
+    tds.forEach(td => { const inp = td.querySelector('input'); if (!inp) { ok++; return; } const right = kdNorm(inp.value) === kdNorm(td.dataset.ans); if (right) { ok++; td.innerHTML = `<span class="tcok">${esc(td.dataset.ans)}</span>`; } else inp.classList.add('tcbad'); });
+    const r = $('#tcres'); if (r) r.innerHTML = ok === tds.length ? '<b style="color:var(--ok)">✓ All right</b>' : `<span style="color:var(--bad)">Not yet. Look at the rows around it.</span> <button class="ghost sm" data-a="tcshow">Show</button>`; },
+  tcshow: () => { document.querySelectorAll('#main td[data-ans]').forEach(td => { if (td.querySelector('input')) td.innerHTML = `<span class="tcshow">${esc(td.dataset.ans)}</span>`; }); const r = $('#tcres'); if (r) r.textContent = ''; },
   gref: b => { const l = grammar.find(x => x.id === b.dataset.id); if (!l) return; modal(`<div class="lesson gref"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(gShort(l))}</h2><button class="ghost sm" data-a="closemodal">Close</button></div><p class="small muted">Grammar reference: read it, then close it and carry on. Your answers are kept.</p>${l.body}</div>`); },
   dlgline: b => { const d = dialogues.find(x => x.id === st.l.dlg), i = +b.dataset.i, l = d && d.lines[i]; if (!l) return; document.querySelectorAll('.dline').forEach((el, j) => el.classList.toggle('speaking', j === i)); say(l[1], { who: l[0], rate: l[2] || 1 }).then(() => { const el = document.querySelector(`.dline[data-li="${i}"]`); if (el) el.classList.remove('speaking'); }); },
   dshow: () => { st.l.show = !st.l.show; V.listen(); },
   dqgo: b => { st.l.qv = +b.dataset.q; V.listen(); },
   dq: b => { const L = st.l, d = dialogues.find(x => x.id === L.dlg); L.qa[+b.dataset.q] = +b.dataset.i; if (Object.keys(L.qa).length === d.qs.length) { const ok = d.qs.filter((q, i) => L.qa[i] === q[2]).length; S.dlg[d.id] = Math.round(ok / d.qs.length * 100); gain(5 + ok * 2, 'dict'); markUnit(u => u.dlg === d.id, 'listen'); V.listen(); showDone(); return; } V.listen(); },
   pick: b => { const L = st.l; L.pair.ans = +b.dataset.i; L.pscore[1]++; if (L.pair.ans === L.pair.t) { L.pscore[0]++; gain(1, null); } V.listen(); },
-  pnext: () => { newPair(); V.listen(); setTimeout(() => say(st.l.pair.p[st.l.pair.t], { rate: .9 }), 60); },
+  pairnext: () => { newPair(); V.listen(); setTimeout(() => say(st.l.pair.p[st.l.pair.t], { rate: .9 }), 60); },
   // speaking
   stab: b => { st.s.tab = b.dataset.t; st.s.said = ''; V.speak(); },
   shstage: b => { st.s.stage = b.dataset.s; st.s.said = ''; V.speak(); },
@@ -2183,7 +2213,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.card.click'); if (c) { e.preventDefault(); c.click(); return; } }
   if (e.key === 'Escape') { if (!$('#modal').hidden && S.settings.onboarded) closeModal(); $('#pop').hidden = true; }
   if (e.key === 'Enter' && e.target.id === 'tkin') { e.preventDefault(); A.tksend(); return; }
-  if (e.key === 'Enter' && e.target.id === 'kdin') { e.preventDefault(); A.kdcheck(); return; }
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('gapin')) { e.preventDefault(); const G = [...document.querySelectorAll('.gapin')], j = G.indexOf(e.target); if (j < G.length - 1 && !G[j + 1].value) G[j + 1].focus(); else A.kdcheck(); return; }
   if (view === 'words' && st.w.q && $('#modal').hidden) {
     const it = curCard(); if (!it || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
     if (/^[1-4]$/.test(e.key) && (st.w.shown || st.w.res)) { e.preventDefault(); doGrade(+e.key); return; }
@@ -2573,7 +2603,7 @@ V.boss = () => {
     body = `<div class="card" style="margin:12px 0"><div class="small muted">Round ${B.round + 1} of ${R} · ${esc(T.who)} says:</div>
       <div class="row" style="flex-wrap:nowrap;gap:10px;margin-top:6px">${playBtn(line.nl, 'sm', BR[B.round])}${B.show ? `<b style="font-size:20px">${esc(line.nl)}</b>` : `<button class="sm ghost" data-a="bossshow">Show text</button>`}</div></div>
       <div class="row" style="justify-content:space-between"><b id="btimer" style="font:800 28px Archivo">${BT[B.round]}</b><span class="small muted">seconds left</span></div>
-      <form data-f="xboss"><textarea id="bin" style="min-height:80px" placeholder="Answer in German…"></textarea><div class="row" style="margin-top:8px;gap:8px"><button class="pri">Answer</button><button type="button" class="mic needs-mic" data-a="bossmic">${MIC} Speak</button></div></form>`;
+      <form data-f="xboss"><textarea id="bin" style="min-height:80px" placeholder="Answer in German…"></textarea><div class="row" style="margin-top:8px;gap:8px"><button class="pri">Answer</button><button type="button" class="mic needs-mic" data-a="bossmic">${MIC}</button></div></form>`;
   } else if (B.phase === 'wait') body = `<p class="muted">The boss is thinking… ${em}</p>`;
   else if (B.phase === 'self') body = `<h2>Compare with a model answer</h2>${B.log.filter(x => x.boss).map((x, i) => `<div class="card" style="margin:10px 0"><div class="small muted">${esc(x.boss)}</div><div>You: ${esc(B.log.filter(y => y.me != null)[i] ? B.log.filter(y => y.me != null)[i].me || '(no answer)' : '')}</div><div class="small">Model: ${esc(i === 0 ? T.m1 : T.m2)}</div></div>`).join('')}
     <div class="row"><button class="pri" data-a="bosswin">✓ I reached my goals</button><button class="ghost" data-a="bossgo" data-u="${u.id}">Try again</button></div>`;
@@ -2619,7 +2649,7 @@ V.snack = () => {
   let body = '';
   if (K.step === 3) { const s = snackSentence(), r = K.said; body = `<h2>Say it out loud</h2><p class="muted">Listen, then say the whole sentence. ${D ? 'The mic checks you.' : 'Record yourself and compare.'}</p>
     <div style="font:700 clamp(22px,3vw,30px) Archivo;margin:14px 0">${esc(s.nl)}</div><div class="muted">${esc(s.en)}</div>
-    <div class="row" style="margin:14px 0">${playBtn(s.nl)}<button class="ghost" data-a="say" data-t="${esc(s.nl)}" data-r="0.7">Slow</button><button class="mic needs-mic" data-a="snackmic">${MIC} Say it — check me</button></div>
+    <div class="row" style="margin:14px 0">${playBtn(s.nl)}<button class="ghost" data-a="say" data-t="${esc(s.nl)}" data-r="0.7">Slow</button><button class="mic needs-mic" data-a="snackmic">${MIC}</button></div>
     ${r ? `<div class="res ${r.pct >= 90 ? 'ok' : r.pct >= 60 ? 'mid' : 'bad'}"><b>${r.pct}% match</b><div class="diff" style="font-size:18px;margin-top:6px">${r.html}</div></div>` : ''}${recUI(s.nl)}
     <div class="row" style="margin-top:14px"><button class="pri" data-a="snacknext">Next →</button></div>`; }
   else if (K.step === 4) { const f = snackFun(); body = f.joke ? `<h2>Witz des Tages 😄</h2><div class="card"><div class="row" style="flex-wrap:nowrap;gap:10px">${playBtn(f.joke.nl, 'sm')}<b style="font-size:19px">${esc(f.joke.nl)}</b></div><details style="margin-top:8px"><summary>English and why it's funny</summary><p>${esc(f.joke.en)}</p><p class="small muted">${esc(f.joke.why)}</p></details></div>
@@ -2873,7 +2903,9 @@ Object.assign(A, {
   clipopen: b => { const box = b.closest && b.closest('#stepclips'); st.c.ret = view === 'clips' ? (st.c.ret && st.c.ret.list && st.c.ret.list.includes(b.dataset.id) ? st.c.ret : null) : { v: view, u: st.unit, k: st.uk, l: view === 'grammar' ? st.g.lesson : null, list: box ? (box.dataset.list ? box.dataset.list.split(',') : [...new Set([...box.querySelectorAll('[data-a=clipopen]')].map(x => x.dataset.id))]) : null }; Object.assign(st.c, { open: b.dataset.id, pred: null, fb: null, sh: '', said: null }); go('clips'); window.scrollTo(0, 0); },
   warmdone: () => { const u = units.find(x => x.id === st.unit); markUnit(x => x === u, 'warm'); const left = stepVidsLeft(u, 'warm'); if (left) { toast('Watch the short video first, then rate it.'); return document.getElementById('stepclips').scrollIntoView({ behavior: 'smooth' }); } A.unext(); },
   tovids: () => { const el = document.getElementById('stepclips'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (view === 'grammar' && st.g.lesson) A.gvid({ dataset: { id: st.g.lesson } }); },
-  sounddrill: b => { st.s.tab = 'sounds'; st.s.only = (b.dataset.s || 'ü|ö|ä').split('|'); st.shadowOnly = false; go('speak'); },
+  sounddrill: b => { const card = b.closest('.card') || b.parentElement, box = card.querySelector('.sdbox'); if (box) { box.remove(); return; }
+    const only = (b.dataset.s || 'ü|ö|ä').split('|');
+    card.insertAdjacentHTML('beforeend', `<div class="sdbox grid2" style="margin-top:12px">${sounds.filter(x => only.includes(x.s)).map(x => `<div class="card" style="background:var(--bg)"><h3 style="font-size:22px;margin:0 0 4px">${esc(x.s)}</h3><p class="small" style="margin:0 0 8px">${esc(x.tip)}</p><div class="chips">${x.w.split('|').map(w => `<button data-a="say" data-t="${esc(w)}" data-r="0.85">${esc(w)}</button>`).join('')}</div></div>`).join('')}</div>`); },
   repairgo: b => { const u = units.find(x => x.id === b.dataset.u), R = S.repair[u.id], it = R.items.find(x => x.id === b.dataset.id); R.done = R.done || {}; if (it.k === 'step') { R.done[it.id] = true; save(); A.ugo({ dataset: { u: u.id, k: it.step } }); } else { st.unit = u.id; st.uk = 'grammar'; A.lesson({ dataset: { id: it.g } }); } },
   clippractice: () => { const r = st.c.ret; st.c.open = null; st.c.ret = null; Object.assign(st.g, { lesson: r.l, quiz: null }); go('grammar'); A.practice({ dataset: { id: r.l } }); window.scrollTo(0, 0); },
   gvid: b => { const l = grammar.find(x => x.id === b.dataset.id), list = gramClips(l).map(c => c.id), nx = list[0]; st.c.ret = { v: 'grammar', u: st.unit, k: st.uk, l: l.id, list, after: 'practice' }; Object.assign(st.c, { open: nx, pred: null, fb: null, sh: '', said: null }); go('clips'); window.scrollTo(0, 0); },
@@ -3025,7 +3057,7 @@ function tSpeak(x, hide) { return { e: ['s', hide ? 'Listen, then repeat the sen
 function speakItemHTML(Q, it) {
   const a = Q.ans, s = it.e[2];
   return `<div class="q">${esc(it.e[1])}</div>${it.hide && !a ? '' : `<div style="font:700 24px Archivo;margin:10px 0">${esc(s)}</div>`}
-  ${a ? (a.pct != null ? `<div class="diff" style="margin:8px 0">${a.html || ''}</div>` : '') : `<div class="row" style="gap:8px"><button class="mic needs-mic" data-a="qspeak">${MIC} Speak now</button>${D ? '' : `<span class="small muted">No microphone check here: say it, then rate yourself honestly.</span><button class="sm ghost" data-a="qself" data-ok="1">I said it correctly</button><button class="sm ghost" data-a="qself" data-ok="0">I couldn't</button>`}</div>${recUI(s)}`}`;
+  ${a ? (a.pct != null ? `<div class="diff" style="margin:8px 0">${a.html || ''}</div>` : '') : `<div class="row" style="gap:8px"><button class="mic needs-mic" data-a="qspeak">${MIC}</button>${D ? '' : `<span class="small muted"></span><button class="sm ghost" data-a="qself" data-ok="1">I said it correctly</button><button class="sm ghost" data-a="qself" data-ok="0">I couldn't</button>`}</div>${recUI(s)}`}`;
 }
 function skillScores(Q) {
   const NM = { tw: 'Words', tl: 'Listening', tr: 'Reading', twr: 'Writing', ts: 'Speaking' }, agg = {};
@@ -3185,7 +3217,7 @@ V.snack = () => {
   if (K.done) body = `<div class="flash"><h1>Fertig! 🎉</h1><p class="big">${esc(P.n)} done.</p><p class="muted">Your streak is safe. Same time tomorrow?</p><div class="row" style="justify-content:center"><button class="pri" data-a="nav" data-v="home">Back to the course</button></div></div>`;
   else if (s[0] === 'speak') { const x = snackSentence(), r = K.said; body = `<h2>Say it out loud</h2><p class="muted">Listen, then say the whole sentence. ${D ? 'The mic checks you.' : 'Record yourself and compare.'}</p>
     <div style="font:700 clamp(22px,3vw,30px) Archivo;margin:14px 0">${esc(x.nl)}</div><div class="muted">${esc(x.en)}</div>
-    <div class="row" style="margin:14px 0">${playBtn(x.nl)}<button class="ghost" data-a="say" data-t="${esc(x.nl)}" data-r="0.7">Slow</button><button class="mic needs-mic" data-a="snackmic">${MIC} Say it — check me</button></div>
+    <div class="row" style="margin:14px 0">${playBtn(x.nl)}<button class="ghost" data-a="say" data-t="${esc(x.nl)}" data-r="0.7">Slow</button><button class="mic needs-mic" data-a="snackmic">${MIC}</button></div>
     ${r ? `<div class="res ${r.pct >= 90 ? 'ok' : r.pct >= 60 ? 'mid' : 'bad'}"><b>${r.pct}% match</b><div class="diff" style="font-size:18px;margin-top:6px">${r.html}</div></div>` : ''}${recUI(x.nl)}
     <div class="row" style="margin-top:14px"><button class="pri" data-a="sessnext">Next →</button></div>`; }
   else if (s[0] === 'fun') { const f = snackFun(); body = (f.joke ? `<h2>Witz des Tages 😄</h2><div class="card"><div class="row" style="flex-wrap:nowrap;gap:10px">${playBtn(f.joke.nl, 'sm')}<b style="font-size:19px">${esc(f.joke.nl)}</b></div><details style="margin-top:8px"><summary>English and why it's funny</summary><p>${esc(f.joke.en)}</p><p class="small muted">${esc(f.joke.why)}</p></details></div>
@@ -3296,6 +3328,7 @@ function speedItems() {
 
 /* ----- speaking ladder: compulsory in every unit ----- */
 const ladderOf = id => (S.ladder || {})[id] || {};
+const LORDER = [1, 2, 4, 3, 5]; // easier first: the conversation comes before answering without a script
 const ladderDone = id => [1, 2, 3, 4, 5].filter(k => ladderOf(id)[k]).length;
 function ladderMark(id, k) { S.ladder = S.ladder || {}; const L = S.ladder[id] || (S.ladder[id] = {}); if (!L[k]) { L[k] = dkey(); gain(5, 'speak'); } if (ladderDone(id) >= 5) { markUnit(u => u.id === id, 'speak'); checkAch(); } save(); }
 st.ld = null;
@@ -3351,7 +3384,7 @@ function quickHTML(u) {
   const c = talkOf(u); if (!c || !(c.quick || []).length) return '';
   const Q = st.lq && st.lq.u === u.id ? st.lq : (st.lq = { u: u.id, res: {} });
   const nQ = c.quick.length, focus = Q.on != null ? Q.on : Math.min(Q.f || 0, nQ - 1);
-  return `<h3 style="margin:18px 0 4px">⏱️ Quick answers: 20 seconds each</h3><p class="small muted" style="margin:0 0 6px">You hear a question, then you have 20 seconds to answer out loud. No preparing, no script. Then compare with an example and rate yourself.</p><div class="row" style="justify-content:space-between"><b class="small">Quick answer ${focus + 1} of ${nQ}</b><span class="row" style="gap:6px">${focus > 0 && Q.on == null ? `<button class="ghost sm" data-a="lqf" data-i="${focus - 1}">← Previous</button>` : ''}${focus < nQ - 1 && Q.on == null ? `<button class="${(Q.res[focus] || {}).end ? 'blue' : 'ghost'} sm" data-a="lqf" data-i="${focus + 1}">Next question →</button>` : ''}</span></div>` + c.quick.map(([q, en, model], i) => {
+  return `<h3 style="margin:18px 0 4px">⏱️ Quick answers: 20 seconds each</h3><p class="small muted" style="margin:0 0 6px">You hear a question, then you have 20 seconds to answer out loud. No preparing, no script. Then compare with an example and rate yourself.</p><div class="row" style="justify-content:space-between"><b class="small">⏱️</b><span class="row" style="gap:6px">${focus > 0 && Q.on == null ? `<button class="ghost sm" data-a="lqf" data-i="${focus - 1}">← Previous</button>` : ''}${focus < nQ - 1 && Q.on == null ? `<button class="${(Q.res[focus] || {}).end ? 'blue' : 'ghost'} sm" data-a="lqf" data-i="${focus + 1}">Next question →</button>` : ''}</span></div>` + c.quick.map(([q, en, model], i) => {
     if (i !== focus) return '';
     const R = Q.res[i] || {}, on = Q.on === i;
     return `<div class="card" style="margin:8px 0"><div class="row" style="gap:8px;flex-wrap:nowrap"><b>${i + 1}.</b>${playBtn(q, 'sm')}<details style="flex:1"><summary class="small">Show the question</summary>${esc(q)} <span class="small muted">(${esc(en)})</span></details>${R.rate ? `<span class="tag ok">${['', '😕', '🙂', '😊'][R.rate]}</span>` : ''}</div>
@@ -3452,8 +3485,8 @@ V.ladder = () => {
   const qs = [T.open, rp.start].filter(Boolean).slice(0, 2); st.l.dlg = d.id; // line replay buttons in the shadowing transcript
   const q3 = Math.min(LD.q3 || 0, qs.length - 1);
   // inside a unit: one stage per page (the part bar above moves between them), like every other step
-  const one = inUnit() && st.uk === 'speak', cur = LD.part || LD.open || [1, 2, 3, 4, 5].find(x => !L[x]) || 1, SG = {};
-  const stage = (k, title, desc, inner) => { SG[k] = { title, desc, inner }; return `<details class="card" id="ldst${k}" style="margin:10px 0" ${LD.open === k || (!LD.open && !L[k] && [1, 2, 3, 4, 5].find(x => !L[x]) === k) ? 'open' : ''}><summary><b>${L[k] ? '✅' : k}. ${esc(title)}</b> <span class="small muted">${esc(desc)}</span></summary><div style="margin-top:10px">${inner}</div></details>`; };
+  const one = inUnit() && st.uk === 'speak', cur = LD.part || LD.open || LORDER.find(x => !L[x]) || 1, SG = {};
+  const stage = (k, title, desc, inner) => { SG[k] = { title, desc, inner }; return `<details class="card" id="ldst${k}" style="margin:10px 0" ${LD.open === k || (!LD.open && !L[k] && LORDER.find(x => !L[x]) === k) ? 'open' : ''}><summary><b>${L[k] ? '✅' : LORDER.indexOf(k) + 1}. ${esc(title)}</b> <span class="small muted">${esc(desc)}</span></summary><div style="margin-top:10px">${inner}</div></details>`; };
   const oneView = () => {
     const repair = `<div class="card" style="margin:0 0 12px"><b>🆘 When you don't understand</b>${REPAIR.map(([nl, en]) => `<div class="row" style="gap:8px;margin:4px 0;flex-wrap:nowrap">${playBtn(nl, 'sm')}<b>${esc(nl)}</b> <span class="small muted">${esc(en)}</span></div>`).join('')}<p class="small muted" style="margin:8px 0 0">To friends: <b>kannst du</b> instead of <b>können Sie</b>.</p></div>`;
     const done = ladderDone(u.id) >= 5 ? `<div class="card" style="border:2px solid var(--blue);margin-top:12px"><h2 style="margin:0">Gut gemacht! 🎉</h2><p>The Speak step is complete.</p><div class="row">${nextBtn()}</div></div>` : '';
@@ -3470,19 +3503,18 @@ V.ladder = () => {
   ${chunksHTML(u)}
   ${pairDrillHTML(u)}
   <details class="small muted" style="margin:6px 0 10px"><summary>What does the % score mean?</summary><p style="margin:6px 0 0">It is the share of your words that the speech recognition understood. A high score means you were understood. It does not measure accent, melody or stress, so also listen to the model, record yourself and compare. Without a microphone you can say it out loud and tick it yourself.</p></details>
-  ${stage(1, 'Listen and repeat', 'Three lines from the dialogue', `<div class="wflow"><span><b>1</b> Listen</span><i>→</i><span><b>2</b> Say it</span><i>→</i><span><b>3</b> Compare</span></div>` + lines.map((t, i) => `<div class="lrow ${(LD.rl || 0) === i ? 'sel' : ''}"><div class="row" style="gap:8px;flex-wrap:nowrap">${playBtn(t, 'sm')}<span style="flex:1">${esc(t)}</span>${LD.rep[i] ? `<span class="tag ${LD.rep[i] >= 70 ? 'ok' : ''}">${LD.rep[i] === 100 && !D ? '✓' : LD.rep[i] + '%'}</span>` : ''}<button class="mic needs-mic sm" data-a="ldrep" data-i="${i}" aria-label="Say it">${MIC}</button>${D ? '' : `<button class="sm ghost" data-a="ldrepself" data-i="${i}">I said it</button>`}<button class="sm ghost" data-a="ldrl" data-i="${i}">Compare</button></div></div>`).join('') + `<p class="small muted">${D ? 'Get 70% or more on each line.' : 'No microphone check here: record yourself, compare, and be honest.'}</p><div class="cmpbox"><b>3 · Compare:</b> <span class="muted">${esc(lines[LD.rl || 0])}</span>${recUI(lines[LD.rl || 0])}</div>`)}
-  ${stage(2, 'Shadow a native speaker', 'Speak at the same time as the recording', `<p>Press play and speak <i>along with</i> the voice, at the same time, copying the melody. Three rounds. Tap the speaker button next to a line to practise just that line.</p>
-    <div class="lplayer"><button class="play big" data-a="ldshplay" aria-label="Play and shadow">${PLAYI}</button><div class="lpinfo"><span id="dlgnow" class="small"><b>Round ${Math.min((LD.shN || 0) + 1, 3)} of 3</b> · speak along with every line</span><div class="lpbar"><i id="lpfill" style="width:${Math.min(LD.shN || 0, 3) / 3 * 100}%"></i></div></div></div>
+  ${stage(1, 'Listen and repeat', 'Three lines from the dialogue', `<div class="wflow"><span><b>1</b> Listen</span><i>→</i><span><b>2</b> Say it</span><i>→</i><span><b>3</b> Compare</span></div>` + lines.map((t, i) => `<div class="lrow ${(LD.rl || 0) === i ? 'sel' : ''}"><div class="row" style="gap:8px;flex-wrap:nowrap">${playBtn(t, 'sm')}<span style="flex:1">${esc(t)}</span>${LD.rep[i] ? `<span class="tag ${LD.rep[i] >= 70 ? 'ok' : ''}">${LD.rep[i] === 100 && !D ? '✓' : LD.rep[i] + '%'}</span>` : ''}<button class="mic needs-mic sm" data-a="ldrep" data-i="${i}" aria-label="Say it">${MIC}</button>${D ? '' : `<button class="sm ghost" data-a="ldrepself" data-i="${i}">I said it</button>`}<button class="sm ghost" data-a="ldrl" data-i="${i}">Compare</button></div></div>`).join('') + `<div class="cmpbox"><b>3 · Compare:</b> <span class="muted">${esc(lines[LD.rl || 0])}</span>${recUI(lines[LD.rl || 0])}</div>`)}
+  ${stage(2, 'Shadowing', 'Listen to a line, then say it in the pause', `<div class="lplayer"><button class="play big" data-a="ldshplay" aria-label="Play, with a pause after each line">${PLAYI}</button><div class="lpinfo"><span id="dlgnow" class="small">${'●'.repeat(Math.min(LD.shN || 0, 3))}${'○'.repeat(3 - Math.min(LD.shN || 0, 3))}</span><div class="lpbar"><i id="lpfill" style="width:${Math.min(LD.shN || 0, 3) / 3 * 100}%"></i></div></div></div>
     ${chatTranscript(d, [])}<div class="row" style="margin-top:12px">${L[2] ? '<span class="tag ok">✓ Done</span>' : '<button class="ghost" data-a="ldmark" data-k="2">✓ I shadowed it 3 times</button>'}</div>`)}
-  ${stage(3, 'Answer without a script', 'No text to read: just answer', qs.map((q, i) => i !== q3 ? '' : `<div class="row" style="justify-content:space-between;margin:0 0 4px"><b>Question ${i + 1} of ${qs.length}</b>${qs.length > 1 ? `<span class="row" style="gap:6px">${i > 0 ? `<button class="ghost sm" data-a="ldq3" data-i="${i - 1}">← Previous</button>` : ''}${i < qs.length - 1 ? `<button class="${(LD.ans[i] || {}).t ? 'blue' : 'ghost'} sm" data-a="ldq3" data-i="${i + 1}">Next question →</button>` : ''}</span>` : ''}</div><div class="card" style="margin:8px 0"><div class="row" style="gap:8px;flex-wrap:nowrap">${playBtn(q, 'sm')}<details><summary class="small">Show the question</summary>${esc(q)}</details></div>
-    <div class="row" style="margin-top:8px;gap:8px"><button class="mic needs-mic sm" data-a="ldans" data-i="${i}">${MIC} Answer</button><input type="text" id="lda${i}" placeholder="${D ? 'Your answer appears here (or type)' : 'Say it out loud, then type what you said'}" value="${esc((LD.ans[i] || {}).t || '')}" style="flex:1"><button class="sm blue" data-a="ldanscheck" data-i="${i}">Done</button></div>${(LD.ans[i] || {}).fb ? fbHTML(LD.ans[i].fb) : ''}</div>`).join('') + quickHTML(u))}
   ${stage(4, 'Conversation', AI ? (rp.title || 'Role-play') : 'First scripted (' + d.title + ')' + (talkOf(u) ? ', then free' : ''), (() => { const free = talkOf(u) && LD.s4 === 'free', scDone = st.sc && st.sc.u === u.id && st.sc.i >= d.lines.length;
     const tabs = talkOf(u) ? `<span class="segctl" role="tablist" style="margin-bottom:12px"><button class="${free ? '' : 'on'}" data-a="lds4" data-s="script">1 · Scripted</button><button class="${free ? 'on' : ''}" data-a="lds4" data-s="free">2 · Free conversation</button></span>` : '';
-    if (free) return tabs + stageHTML(2, 'Free conversation', 'No script: say what you want. The other person reacts to your words.') + talkHTML(u);
-    return tabs + stageHTML(1, 'Scripted conversation', 'Choose the right answer and say it out loud.') + (AI ? `<p>Have a short conversation (3 messages or more) with your AI partner.</p><button class="blue" data-a="ldrp">Start the role-play</button>` : scriptConvHTML(u)) + (talkOf(u) && scDone ? `<div class="row" style="margin-top:12px"><button class="pri" data-a="lds4" data-s="free">Next: free conversation →</button></div>` : ''); })())}
+ if (free) return tabs + talkHTML(u);
+    return tabs + (AI ? `<p>Have a short conversation (3 messages or more) with your AI partner.</p><button class="blue" data-a="ldrp">Start the role-play</button>` : scriptConvHTML(u)) + (talkOf(u) && scDone ? `<div class="row" style="margin-top:12px"><button class="pri" data-a="lds4" data-s="free">Next: free conversation →</button></div>` : ''); })())}
+  ${stage(3, 'Answer without a script', 'No text to read: just answer', qs.map((q, i) => i !== q3 ? '' : `<div class="row" style="justify-content:space-between;margin:0 0 4px"><span></span>${qs.length > 1 ? `<span class="row" style="gap:6px">${i > 0 ? `<button class="ghost sm" data-a="ldq3" data-i="${i - 1}">← Previous</button>` : ''}${i < qs.length - 1 ? `<button class="${(LD.ans[i] || {}).t ? 'blue' : 'ghost'} sm" data-a="ldq3" data-i="${i + 1}">Next question →</button>` : ''}</span>` : ''}</div><div class="card" style="margin:8px 0"><div class="row" style="gap:8px;flex-wrap:nowrap">${playBtn(q, 'sm')}<details><summary class="small">Show the question</summary>${esc(q)}</details></div>
+    <div class="row" style="margin-top:8px;gap:8px"><button class="mic needs-mic sm" data-a="ldans" data-i="${i}">${MIC}</button><input type="text" id="lda${i}" placeholder="${D ? 'Your answer appears here (or type)' : 'Say it out loud, then type what you said'}" value="${esc((LD.ans[i] || {}).t || '')}" style="flex:1"><button class="sm blue" data-a="ldanscheck" data-i="${i}">Done</button></div>${(LD.ans[i] || {}).fb ? fbHTML(LD.ans[i].fb) : ''}</div>`).join('') + quickHTML(u))}
   ${stage(5, 'Speak on your own for 30–60 seconds', 'One minute, no notes', `<p><b>Topic:</b> ${esc(u.goal)} <span class="small muted">(say it in German, as if to a new neighbour)</span></p>
     <div class="monow"><div class="bigring" style="--p:${LD.mono && LD.mono.on ? Math.min(1, (Date.now() - LD.mono.t0) / 60000) : 0}"><b id="ldtime">${LD.mono && LD.mono.on ? Math.max(0, 60 - Math.round((Date.now() - LD.mono.t0) / 1000)) : 60}</b><span class="small muted">seconds</span></div>
-    <div style="display:grid;gap:10px;justify-items:start"><button class="${LD.mono && LD.mono.on ? 'pri' : 'blue'}" data-a="ldmono">${LD.mono && LD.mono.on ? STOPI + ' Finish' : MICI + ' Start the minute'}</button>${LD.mono && LD.mono.on ? '<span class="recdot">Recording</span>' : '<span class="small muted">Speak for at least 30 seconds. Recording starts when you press the button.</span>'}</div></div>
+    <div style="display:grid;gap:10px;justify-items:start"><button class="mic bigmic ${LD.mono && LD.mono.on ? 'on' : ''}" data-a="ldmono" aria-label="${LD.mono && LD.mono.on ? 'Finish' : 'Start the minute'}">${LD.mono && LD.mono.on ? STOPI : MICI}</button>${LD.mono && LD.mono.on ? '<span class="recdot">Recording</span>' : ''}</div></div>
     ${LD.mono && LD.mono.text ? `<p class="small" style="margin-top:8px"><b>Heard:</b> ${esc(LD.mono.text)}</p>` : ''}${LD.mono && LD.mono.fb ? fbHTML(LD.mono.fb) : ''}${LD.mono && LD.mono.short ? '<p class="small muted">Keep going for at least 30 seconds next time.</p>' : ''}`)}
   </div>${ladderDone(u.id) >= 5 ? `<div class="card" style="border:2px solid var(--blue);margin-top:12px"><h2 style="margin:0">Gut gemacht! 🎉</h2><p>The Speak step is complete.</p><div class="row">${nextBtn()}</div></div>` : ''}`;
   if (one) oneView(); else main.innerHTML = full;
@@ -3583,7 +3615,7 @@ Object.assign(A, {
     V.ladder(); },
   partprev: () => partMove(-1), partnext: () => partMove(1),
   partgo: b => { stopVoice(); const X = partPos(); if (!X) return; const p = X.P[+b.dataset.i]; if (p) { p.go(); if (st.uk !== 'speak') window.scrollTo(0, 0); } },
-  kdcheck: () => { kdAnswer(($('#kdin') || {}).value || ''); rerenderKd(); },
+  kdcheck: () => { kdAnswer([...document.querySelectorAll('.gapin')].map(x => x.value.trim()).filter(Boolean).join(' ')); rerenderKd(); },
   kdshow: () => { kdAnswer('', true); rerenderKd(); },
   kdnext: () => { const DR = st.kd; if (!DR.res) return; const w = DR.q.shift(); if (!DR.res.ok) DR.q.push(w); DR.res = null; rerenderKd(); },
   kdagain: () => { st.kd = null; rerenderKd(); },
@@ -4015,6 +4047,25 @@ if (window.claude && claude.use) {
 }
 
 function applyTheme() { const t = (S.settings || {}).theme; if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; }
+/* ----- right answer: move on by itself after a short look at the green check. Wrong: stay, so the correction can be read. ----- */
+const AUTO_MS = 450;
+const autoNext = (stillHere, act, ms = AUTO_MS) => setTimeout(() => { try { if (stillHere()) act(); } catch (e) { } }, ms);
+{ const aq = answerQuiz; answerQuiz = function (ok, extra) {
+  const Q = st.g.quiz, i = Q && Q.i, type = Q && Q.items[i] && Q.items[i].e[0];
+  aq(ok, extra);
+  if (Q && !Q.test && ok && !(extra && extra.typo) && type !== 'w') autoNext(() => st.g.quiz === Q && Q.i === i && Q.ans && view === 'grammar', () => A.nextq());
+}; }
+for (const k of ['rq', 'dq']) { const f = A[k]; A[k] = b => { const q = +b.dataset.q, pick = +b.dataset.i; f(b);
+  const right = document.querySelector(`#main .pane-q .opts button.right[data-q="${q}"]`);
+  if (right && +right.dataset.i === pick) autoNext(() => document.querySelector(`#main .pane-q .opts button.right[data-q="${q}"]`), () => { const nx = document.querySelector('#main .pane-q .quiz button.pri'); nx && nx.click(); }); }; }
+{ const f = A.kdcheck; A.kdcheck = () => { f(); const DR = st.kd, r = DR && DR.res; if (r && r.ok) autoNext(() => st.kd === DR && DR.res === r, () => A.kdnext()); }; }
+{ const f = A.gistpick; A.gistpick = b => { f(b); const d = dialogues.find(x => x.id === st.l.dlg), g = st.gist[st.l.dlg]; if (d && g && g.opts[g.ans] === d.title) autoNext(() => view === 'listen' && document.querySelector('[data-a=gistnext]') && st.gist[st.l.dlg] === g, () => document.querySelector('[data-a=gistnext]').click()); }; }
+{ const f = A.pick; A.pick = b => { f(b); const P = st.l.pair; if (P && P.ans === P.t) autoNext(() => st.l.pair === P && view === 'listen', () => A.pairnext()); }; }
+{ const f = A.gspot; A.gspot = b => { f(b); const G = st.gm, fb = G && G.fb; if (fb && fb.ok) autoNext(() => st.gm === G && G.fb === fb && !G.over, () => A.gspnext()); }; }
+document.addEventListener('submit', e => { const f = e.target.dataset && e.target.dataset.f;
+  if (f === 'dict') { const L = st.l, a = L.ans; if (a && a.pct === 100) autoNext(() => st.l.ans === a && view === 'listen', () => A.dnext()); }
+  if (f === 'prod') { const W = st.w, r = W.res; if (r && r.kind === 'ok') autoNext(() => st.w.res === r && view === 'words', () => doGrade(r.sug)); } });
+{ const f = V.produce; V.produce = () => { f(); const P = st.p; if (P && P.fb && P.fb.ok && P.items && P.auto !== P.i) { P.auto = P.i; const i = P.i; autoNext(() => st.p === P && P.i === i && P.fb && view === 'produce', () => A.pnext()); } }; }
 /* ---------- start ---------- */
 applyTheme();
 indexWords();
@@ -4034,7 +4085,7 @@ function stepParts(u, k) {
   if (k === 'listen') {
     const g = () => { const G = st.gist || (st.gist = {}); return G[u.dlg] || (G[u.dlg] = {}); }, open = () => Object.assign(st.l, { tab: 'dlg', dlg: u.dlg });
     return [
-      { n: 'First listen: the big picture', go: () => { g().done = 0; st.kwrc[key] = 0; open(); go('listen'); }, on: () => view === 'listen' && !g().done && !st.kwrc[key] },
+      { n: 'Listening for gist', go: () => { g().done = 0; st.kwrc[key] = 0; open(); go('listen'); }, on: () => view === 'listen' && !g().done && !st.kwrc[key] },
       { n: 'Dialogue and questions', go: () => { g().done = 1; st.kwrc[key] = 0; open(); go('listen'); }, on: () => view === 'listen' && !!g().done && !st.kwrc[key] },
       { n: 'Key words recap', go: () => { g().done = 1; st.kwrc[key] = 1; open(); go('listen'); }, on: () => view === 'listen' && st.kwrc[key] === 1 },
       { n: 'Spelling practice', go: () => { g().done = 1; st.kwrc[key] = 2; open(); go('listen'); }, on: () => view === 'listen' && st.kwrc[key] === 2 }];
@@ -4051,22 +4102,23 @@ function stepParts(u, k) {
   }
   if (k === 'speak') {
     const LD = () => st.ld && st.ld.u === u.id ? st.ld : (st.ld = { u: u.id }), L = ladderOf(u.id);
-    const cur = () => LD().part || LD().open || [1, 2, 3, 4, 5].find(x => !L[x]) || 1;
+    const cur = () => LD().part || LD().open || LORDER.find(x => !L[x]) || 1;
     const stage = (n, s) => ({ n, go: () => { Object.assign(LD(), { open: s, part: s }); go('ladder'); setTimeout(() => { const el = document.getElementById('ldst' + s); el ? el.scrollIntoView({ block: 'start' }) : window.scrollTo(0, 0); }, 60); }, on: () => (view === 'ladder' && cur() === s) || (view === 'speak' && ((s === 2 && st.s.tab === 'shadow') || (s === 4 && st.s.tab === 'chat'))) });
-    const P = [stage('Listen and repeat', 1), stage('Shadow', 2), stage('Answer without a script', 3), stage('Conversation', 4), stage('Speak for a minute', 5)];
+    const P = [stage('Listen and repeat', 1), stage('Shadowing', 2), stage('Conversation', 4), stage('Answer without a script', 3), stage('Speak for a minute', 5)];
     if (stepVids(u, 'speak').length) P.push({ n: 'Speaking video', go: () => { Object.assign(LD(), { part: 'v', open: null }); go('ladder'); setTimeout(() => { const el = document.getElementById('stepclips'); el && el.scrollIntoView({ block: 'start' }); }, 60); }, on: () => view === 'ladder' && LD().part === 'v' });
     return P;
   }
   if (k === 'test' && taskOf(u)) return [
     { n: 'Unit test', go: () => A.ustep({ dataset: { k: 'test' } }), on: () => view !== 'perf' },
     { n: 'Can-do task', go: () => { st.pf = null; go('perf'); }, on: () => view === 'perf' }];
-  if (k === 'transfer') return ['First question', 'Change of plan', 'Compare with a model answer'].map((n, s) => ({ n, go: () => { st.tf = { stage: s }; go('transfer'); }, on: () => view === 'transfer' && Math.min(2, (st.tf || {}).stage || 0) === s }));
   return one((uSteps(u).find(x => x.k === k) || {}).n || 'This step');
 }
 function partPos() {
   const u = units.find(x => x.id === st.unit); if (!u) return null;
   const steps = uSteps(u), si = steps.findIndex(x => x.k === st.uk); if (si < 0) return null;
-  const P = stepParts(u, st.uk), i = Math.max(0, P.findIndex(p => p.on()));
+  const P = stepParts(u, st.uk), f = P.findIndex(p => p.on()), key = u.id + ':' + st.uk; st.lastPart = st.lastPart || {};
+  if (f >= 0) st.lastPart[key] = f; // pages between parts (a results screen, a boss battle) keep the last part
+  const i = f >= 0 ? f : Math.min(st.lastPart[key] || 0, P.length - 1);
   return { u, steps, si, P, i };
 }
 function partMove(dir) {
@@ -4085,7 +4137,7 @@ function partBarHTML(pos) {
   const { steps, si, P, i } = X, prevN = i > 0 ? 'Previous part: ' + P[i - 1].n : si > 0 ? 'Previous step: ' + steps[si - 1].n : 'Unit overview', nx = unitNext();
   const nextN = i < P.length - 1 ? 'Next part: ' + P[i + 1].n : nx ? (nx.u.id === X.u.id ? 'Next step: ' + steps[si + 1].n : 'Next unit') : null;
   const sig = [i, P.length, P[i].n, prevN, nextN].join('/');
-  const sel = P.length > 1 ? `<select class="psel" data-f="partsel" aria-label="Go to a part of this step">${P.map((p, j) => `<option value="${j}" ${j === i ? 'selected' : ''}>Part ${j + 1} of ${P.length}: ${esc(p.n)}</option>`).join('')}</select>` : `<span class="pone">${esc(P[0].n)}</span>`;
+  const sel = P.length > 1 ? `<select class="psel" data-f="partsel" aria-label="Go to a part of this step">${P.map((p, j) => `<option value="${j}" ${j === i ? 'selected' : ''}>${esc(p.n)}</option>`).join('')}</select>` : `<span class="pone">${esc(P[0].n)}</span>`;
   return `<div class="partbar" data-pos="${pos}" data-sig="${esc(sig)}">
   <button class="ghost navb" data-a="partprev" title="${esc(prevN)}">← Previous</button>
   <div class="pmid">${sel}</div>
@@ -4096,7 +4148,7 @@ new MutationObserver(() => {
   main.querySelectorAll('[data-a=report]').forEach((b, k) => { if (k) b.remove(); }); // one report button per screen
   reMarkPlay();
   const X = inUnit() && view !== 'home' && view !== 'validate' ? partPos() : null;
-  const on = !!X && (X.P.length === 1 || X.P.some(p => p.on())); // only on pages that belong to the current unit step
+  const on = !!X; // on every page of a unit step
   main.querySelectorAll(':scope > .partbar[data-pos=bottom]').forEach(el => el.remove()); // one bar, at the top only
   for (const pos of ['top']) {
     let el = main.querySelector(`:scope > .partbar[data-pos=${pos}]`);
